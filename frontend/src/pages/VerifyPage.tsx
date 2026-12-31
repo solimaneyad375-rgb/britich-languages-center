@@ -26,7 +26,6 @@ import {
   Maximize2,
   ZoomIn,
   ZoomOut,
-  RotateCcw,
   X,
 } from 'lucide-react';
 
@@ -34,6 +33,9 @@ interface VerifyPageProps {
   initialQuery?: string;
   navigate?: (path: string) => void;
 }
+
+const CERT_BASE_W = 1120;
+const CERT_BASE_H = 792;
 
 function certToPublicResponse(cert: Certificate): PublicVerificationResponse {
   return {
@@ -60,22 +62,43 @@ function certToPublicResponse(cert: Certificate): PublicVerificationResponse {
   };
 }
 
+function dataUrlToBlob(dataUrl: string): Blob {
+  const parts = dataUrl.split(',');
+  const mimeMatch = parts[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+  const binary = atob(parts[1]);
+  const arr = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    arr[i] = binary.charCodeAt(i);
+  }
+  return new Blob([arr], { type: mime });
+}
+
 export const VerifyPage: React.FC<VerifyPageProps> = () => {
   const { lang } = useLanguage();
   const { student, isStudentSignedIn, signOutStudent, openAuthModal } = useStudentAuth();
   const certificateRef = useRef<HTMLDivElement | null>(null);
+  const viewerRef = useRef<HTMLDivElement | null>(null);
+  const pinchDistRef = useRef<number | null>(null);
+  const pinchStartZoomRef = useRef<number>(1);
 
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [downloadingPng, setDownloadingPng] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
   const [issuedCert, setIssuedCert] = useState<Certificate | null>(null);
   const [alreadyIssuedNotice, setAlreadyIssuedNotice] = useState(false);
 
   // Full-screen zoom modal state
   const [fullViewOpen, setFullViewOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
+
+  const getFailMessage = () =>
+    lang === 'ar'
+      ? 'تعذر تحميل الشهادة، جرب تاني'
+      : 'Failed to download certificate, please try again.';
 
   // Restore existing certificate for signed-in student
   useEffect(() => {
@@ -84,17 +107,29 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
       setIssuedCert(existing);
       setAlreadyIssuedNotice(!!existing);
       setErrorMsg(null);
+      setDownloadError(null);
     } else {
       setIssuedCert(null);
       setAlreadyIssuedNotice(false);
       setCode('');
       setErrorMsg(null);
+      setDownloadError(null);
     }
   }, [isStudentSignedIn, student?.id]);
 
-  // Escape closes full-view modal
+  // Compute fit zoom whenever viewer opens
+  const fitToViewport = () => {
+    const availW = Math.max(280, window.innerWidth - 32);
+    const fitScale = Math.min(1, Math.max(0.32, Number((availW / CERT_BASE_W).toFixed(2))));
+    setZoom(fitScale);
+    if (viewerRef.current) {
+      viewerRef.current.scrollTo({ top: 0, left: 0 });
+    }
+  };
+
   useEffect(() => {
     if (!fullViewOpen) return;
+    fitToViewport();
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
@@ -107,6 +142,31 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     };
   }, [fullViewOpen]);
 
+  // Pinch-to-zoom handlers for mobile touch
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchDistRef.current = Math.hypot(dx, dy);
+      pinchStartZoomRef.current = zoom;
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 2 && pinchDistRef.current && pinchDistRef.current > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const currentDist = Math.hypot(dx, dy);
+      const ratio = currentDist / pinchDistRef.current;
+      const nextZoom = Math.min(2.5, Math.max(0.3, Number((pinchStartZoomRef.current * ratio).toFixed(2))));
+      setZoom(nextZoom);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    pinchDistRef.current = null;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isStudentSignedIn || !student) return;
@@ -116,6 +176,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
 
     setLoading(true);
     setErrorMsg(null);
+    setDownloadError(null);
     setAlreadyIssuedNotice(false);
 
     await new Promise((resolve) => setTimeout(resolve, 250));
@@ -140,44 +201,87 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     setLoading(false);
   };
 
+  // Wait for fonts & all certificate images before capturing
+  const waitForAssetsReady = async (node: HTMLElement) => {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready.catch(() => {});
+    }
+    const imgs = Array.from(node.querySelectorAll('img'));
+    await Promise.all(
+      imgs.map(async (img) => {
+        try {
+          if (!img.complete) {
+            await new Promise<void>((resolve) => {
+              img.addEventListener('load', () => resolve(), { once: true });
+              img.addEventListener('error', () => resolve(), { once: true });
+              window.setTimeout(resolve, 3000);
+            });
+          }
+          if (typeof img.decode === 'function') {
+            await img.decode().catch(() => {});
+          }
+        } catch {}
+      })
+    );
+  };
+
   // Capture crisp PNG using html-to-image (supports modern oklch/oklab CSS colors natively)
   const captureCertificatePng = async (): Promise<string> => {
-    if (!certificateRef.current) {
-      throw new Error('Certificate element not ready');
+    const node = certificateRef.current;
+    if (!node) {
+      throw new Error('Certificate node ref is null');
     }
-    return await toPng(certificateRef.current, {
+
+    await waitForAssetsReady(node);
+
+    const baseOpts = {
       cacheBust: true,
       pixelRatio: 2,
-      width: 1120,
-      height: 792,
+      width: CERT_BASE_W,
+      height: CERT_BASE_H,
       backgroundColor: '#FFFFFF',
       style: {
         transform: 'none',
         transformOrigin: 'top left',
         margin: '0',
       },
-    });
+    };
+
+    // First try with embedded fonts; if cross-origin Google Fonts throws SecurityError, retry with skipFonts
+    try {
+      return await toPng(node, baseOpts);
+    } catch {
+      return await toPng(node, { ...baseOpts, skipFonts: true });
+    }
+  };
+
+  const triggerBlobDownload = (blob: Blob, filename: string) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    // Delay revocation so slower mobile/desktop browsers complete the save
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
   };
 
   const handleDownloadPng = async () => {
     if (!issuedCert) return;
     setDownloadingPng(true);
-    setErrorMsg(null);
+    setDownloadError(null);
     try {
       const dataUrl = await captureCertificatePng();
-      const link = document.createElement('a');
-      link.download = `BCL-Certificate-${issuedCert.code || issuedCert.certificateNumber}.png`;
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } catch (err) {
-      console.error('PNG export failed:', err);
-      setErrorMsg(
-        lang === 'ar'
-          ? 'تعذر تصدير صورة PNG. يرجى المحاولة مرة أخرى.'
-          : 'Failed to export PNG image. Please try again.'
-      );
+      if (!dataUrl || dataUrl.length < 100) {
+        throw new Error('Generated PNG data URL is empty');
+      }
+      const blob = dataUrlToBlob(dataUrl);
+      const safeCode = (issuedCert.code || issuedCert.certificateNumber || 'certificate').replace(/[^a-zA-Z0-9-_]/g, '');
+      triggerBlobDownload(blob, `BCL-Certificate-${safeCode}.png`);
+    } catch {
+      setDownloadError(getFailMessage());
     } finally {
       setDownloadingPng(false);
     }
@@ -186,9 +290,12 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
   const handleDownloadPdf = async () => {
     if (!issuedCert) return;
     setDownloadingPdf(true);
-    setErrorMsg(null);
+    setDownloadError(null);
     try {
       const dataUrl = await captureCertificatePng();
+      if (!dataUrl || dataUrl.length < 100) {
+        throw new Error('Generated PNG data URL is empty');
+      }
       const pdf = new jsPDF({
         orientation: 'landscape',
         unit: 'mm',
@@ -196,14 +303,10 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
         compress: true,
       });
       pdf.addImage(dataUrl, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
-      pdf.save(`BCL-Certificate-${issuedCert.code || issuedCert.certificateNumber}.pdf`);
-    } catch (err) {
-      console.error('PDF export failed:', err);
-      setErrorMsg(
-        lang === 'ar'
-          ? 'تعذر تصدير ملف PDF. يرجى المحاولة مرة أخرى.'
-          : 'Failed to export PDF file. Please try again.'
-      );
+      const safeCode = (issuedCert.code || issuedCert.certificateNumber || 'certificate').replace(/[^a-zA-Z0-9-_]/g, '');
+      pdf.save(`BCL-Certificate-${safeCode}.pdf`);
+    } catch {
+      setDownloadError(getFailMessage());
     } finally {
       setDownloadingPdf(false);
     }
@@ -340,7 +443,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
 
         {/* Issued Certificate Display */}
         {issuedCert && (
-          <div className="space-y-5 animate-in fade-in duration-300">
+          <div className="space-y-4 animate-in fade-in duration-300">
             {/* Success Confirmation Banner + Action Buttons */}
             <div className="no-print p-4 sm:p-5 rounded-xs bg-emerald-950/60 border border-emerald-500/60 text-emerald-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg">
               <div className="flex items-start gap-3 text-start">
@@ -365,10 +468,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
               <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
                 <button
                   type="button"
-                  onClick={() => {
-                    setZoom(1);
-                    setFullViewOpen(true);
-                  }}
+                  onClick={() => setFullViewOpen(true)}
                   className="px-4 py-2.5 rounded-xs bg-[#08182E] hover:bg-[#152B49] text-[#DFC075] border border-[#C5A04B]/50 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-md"
                 >
                   <Maximize2 className="w-4 h-4" />
@@ -403,6 +503,17 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
               </div>
             </div>
 
+            {/* Visible Download Error Banner (Directly next to download buttons) */}
+            {downloadError && (
+              <div
+                role="alert"
+                className="no-print p-4 rounded-xs bg-rose-950/75 border border-rose-500/70 text-rose-100 flex items-center gap-3 text-start shadow-lg"
+              >
+                <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
+                <p className="text-sm font-bold">{downloadError}</p>
+              </div>
+            )}
+
             {/* Mobile-readable horizontal scroll container (no page-level overflow) */}
             <div className="w-full max-w-full overflow-x-auto bg-white/5 border border-[#C5A04B]/35 rounded-xs p-2 sm:p-4 shadow-2xl">
               <div className="min-w-[820px] sm:min-w-0">
@@ -425,52 +536,48 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
         )}
       </div>
 
-      {/* Full-Screen Zoom Modal */}
+      {/* Full-Screen Pan + Pinch-Zoom Viewer (Every edge reachable at 390px) */}
       {fullViewOpen && issuedCert && (
         <div
-          className="fixed inset-0 z-[120] bg-black/92 backdrop-blur-md flex flex-col no-print"
-          onClick={() => setFullViewOpen(false)}
+          className="fixed inset-0 z-[120] bg-black/95 flex flex-col no-print"
           role="dialog"
           aria-modal="true"
+          aria-label={lang === 'ar' ? 'معاينة الشهادة بالحجم الكامل' : 'Full-Size Certificate Preview'}
         >
           {/* Toolbar */}
-          <div
-            className="shrink-0 px-4 py-3 bg-[#08182E] border-b border-[#C5A04B]/35 flex items-center justify-between gap-2 text-white"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span className={lang === 'ar' ? 'label-ar text-[#DFC075]' : 'label-latin text-[#DFC075]'}>
-              {lang === 'ar' ? 'معاينة الشهادة بالحجم الكامل' : 'Full-Size Certificate Preview'}
+          <div className="shrink-0 px-3 sm:px-5 py-2.5 bg-[#08182E] border-b border-[#C5A04B]/35 flex items-center justify-between gap-2 text-white">
+            <span className={`truncate ${lang === 'ar' ? 'label-ar text-[#DFC075]' : 'label-latin text-[#DFC075]'}`}>
+              {lang === 'ar' ? 'معاينة الشهادة' : 'Certificate'}
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.2).toFixed(2))))}
-                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
+                onClick={() => setZoom((z) => Math.max(0.3, Number((z - 0.15).toFixed(2))))}
+                className="w-8 h-8 flex items-center justify-center rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/15 cursor-pointer"
                 aria-label="Zoom out"
               >
                 <ZoomOut className="w-4 h-4 text-[#DFC075]" />
               </button>
-              <span className="text-xs font-mono px-2 min-w-[48px] text-center">{Math.round(zoom * 100)}%</span>
+              <span className="text-xs font-mono px-1.5 min-w-[44px] text-center">{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.2).toFixed(2))))}
-                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
+                onClick={() => setZoom((z) => Math.min(2.5, Number((z + 0.15).toFixed(2))))}
+                className="w-8 h-8 flex items-center justify-center rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/15 cursor-pointer"
                 aria-label="Zoom in"
               >
                 <ZoomIn className="w-4 h-4 text-[#DFC075]" />
               </button>
               <button
                 type="button"
-                onClick={() => setZoom(1)}
-                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
-                aria-label="Reset zoom"
+                onClick={fitToViewport}
+                className="h-8 px-2.5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4 text-[#DFC075]" />
+                {lang === 'ar' ? 'ملاءمة' : 'Fit'}
               </button>
               <button
                 type="button"
                 onClick={() => setFullViewOpen(false)}
-                className="p-2 rounded-xs bg-rose-900/70 hover:bg-rose-700 border border-rose-500/40 cursor-pointer ms-1"
+                className="w-8 h-8 flex items-center justify-center rounded-xs bg-rose-900/75 hover:bg-rose-700 border border-rose-500/40 cursor-pointer ms-1"
                 aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
               >
                 <X className="w-4 h-4 text-white" />
@@ -478,18 +585,38 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
             </div>
           </div>
 
-          {/* Scrollable Zoom Viewport */}
-          <div className="flex-1 overflow-auto p-4 sm:p-8 flex items-start justify-center" onClick={(e) => e.stopPropagation()}>
+          {/* Bidirectional scrollable + pinch-zoomable stage (dir="ltr" so top-left origin reaches all 4 edges) */}
+          <div
+            ref={viewerRef}
+            dir="ltr"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            className="flex-1 overflow-auto p-4 touch-pan-x touch-pan-y"
+            style={{ WebkitOverflowScrolling: 'touch' }}
+          >
             <div
-              className="origin-top transition-transform duration-150 shrink-0"
-              style={{ transform: `scale(${zoom})` }}
+              className="relative mx-auto"
+              style={{
+                width: `${CERT_BASE_W * zoom}px`,
+                height: `${CERT_BASE_H * zoom}px`,
+              }}
             >
-              <AcademicCertificateDocument
-                certificate={certToPublicResponse(issuedCert)}
-                isSample={false}
-                responsive={false}
-                lang={lang}
-              />
+              <div
+                style={{
+                  width: `${CERT_BASE_W}px`,
+                  height: `${CERT_BASE_H}px`,
+                  transform: `scale(${zoom})`,
+                  transformOrigin: 'top left',
+                }}
+              >
+                <AcademicCertificateDocument
+                  certificate={certToPublicResponse(issuedCert)}
+                  isSample={false}
+                  responsive={false}
+                  lang={lang}
+                />
+              </div>
             </div>
           </div>
         </div>

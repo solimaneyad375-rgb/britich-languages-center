@@ -46,24 +46,24 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
         ? 'تعليم اللغات والتدريب المهني المفتوح بمجالات اللغة'
         : 'Language Education and Open Vocational Training in Language Fields'
       : lang === 'ar'
-      ? certificate?.courseNameAr || certificate?.courseNameEn || 'Language Education and Open Vocational Training in Language Fields'
-      : certificate?.courseNameEn || certificate?.courseNameAr || 'Language Education and Open Vocational Training in Language Fields';
+        ? certificate?.courseNameAr || certificate?.courseNameEn || 'Language Education and Open Vocational Training in Language Fields'
+        : certificate?.courseNameEn || certificate?.courseNameAr || 'Language Education and Open Vocational Training in Language Fields';
 
     const rawIssueDate = certificate?.issueDate || '';
     const formattedDate = rawIssueDate
       ? (() => {
-          try {
-            const d = new Date(rawIssueDate);
-            if (isNaN(d.getTime())) return rawIssueDate;
-            return d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            });
-          } catch {
-            return rawIssueDate;
-          }
-        })()
+        try {
+          const d = new Date(rawIssueDate);
+          if (isNaN(d.getTime())) return rawIssueDate;
+          return d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+        } catch {
+          return rawIssueDate;
+        }
+      })()
       : '—';
 
     const statusLabelAr = certificate?.isValid === false ? 'غير معتمد' : 'معتمد وسارٍ';
@@ -311,16 +311,14 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
               {/* Status Badge + Code + Issue Date Row */}
               <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-[13px] font-bold">
                 <div
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full border text-[12px] ${
-                    certificate?.isValid === false
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full border text-[12px] ${certificate?.isValid === false
                       ? 'bg-rose-50 border-rose-400 text-rose-800'
                       : 'bg-emerald-50 border-emerald-500 text-emerald-800'
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`w-2 h-2 rounded-full ${
-                      certificate?.isValid === false ? 'bg-rose-500' : 'bg-emerald-600'
-                    }`}
+                    className={`w-2 h-2 rounded-full ${certificate?.isValid === false ? 'bg-rose-500' : 'bg-emerald-600'
+                      }`}
                   />
                   <span>{lang === 'ar' ? statusLabelAr : statusLabelEn}</span>
                 </div>
@@ -368,10 +366,13 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
 
           {/* BOTTOM DARK NAVY/BLACK FOOTER BAR */}
           <div className="relative z-10 w-full bg-[#090D16] text-white border-t-[6px] border-[#9CA3AF] px-12 py-4 flex flex-col justify-between gap-2.5">
-            {/* Signatures Row (Once on Left, Once on Right — No Triplication) */}
+            {/* Signatures Row (Once on Left, Once on Right — Pending Names Placeholder) */}
             <div className="w-full flex items-end justify-between text-center" dir="ltr">
               {/* Left Signature */}
               <div className="w-[260px]">
+                <div className="text-[11px] font-semibold text-white/90 mb-1">
+                  {lang === 'ar' ? 'الاسم' : 'Name'}
+                </div>
                 <div className="w-44 h-[1px] bg-[#D4AF37]/60 mx-auto mb-1.5" />
                 <div
                   className="text-[20px] text-[#E6C875] italic leading-tight"
@@ -393,6 +394,9 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
 
               {/* Right Signature */}
               <div className="w-[260px]">
+                <div className="text-[11px] font-semibold text-white/90 mb-1">
+                  {lang === 'ar' ? 'الاسم' : 'Name'}
+                </div>
                 <div className="w-44 h-[1px] bg-[#D4AF37]/60 mx-auto mb-1.5" />
                 <div
                   className="text-[20px] text-[#E6C875] italic leading-tight"
