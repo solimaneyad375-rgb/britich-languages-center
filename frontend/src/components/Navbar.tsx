@@ -8,7 +8,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, ShieldCheck, Globe, Lock, Sun, Moon } from 'lucide-react';
+import { useStudentAuth } from '../context/StudentAuthContext';
+import { Menu, X, ShieldCheck, Globe, Lock, Sun, Moon, User, LogOut } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
 
 interface NavbarProps {
@@ -25,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath: propPath, navigate:
   const { lang, toggleLang, isRtl, t } = useLanguage();
   const { theme, toggleTheme, isDark } = useTheme();
   const { isAuthenticated } = useAuth();
+  const { student, isStudentSignedIn, signOutStudent, openAuthModal } = useStudentAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -132,8 +134,36 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath: propPath, navigate:
             })}
           </nav>
 
-          {/* 3. UTILITY CONTROLS (Theme Toggle, Language Switcher, Admin Login) */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-xs">
+          {/* 3. UTILITY CONTROLS (Student Auth, Theme Toggle, Language Switcher, Admin Login) */}
+          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-xs shrink-0">
+            {/* Student Sign-In / Signed-In Control */}
+            {isStudentSignedIn && student ? (
+              <div className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xs bg-[#102B4C] border border-[#C5A04B]/45 text-white">
+                <User className="w-3.5 h-3.5 text-[#DFC075] shrink-0" />
+                <span className="max-w-[110px] truncate text-[11px] font-semibold">
+                  {student.fullName}
+                </span>
+                <button
+                  type="button"
+                  onClick={signOutStudent}
+                  className="p-0.5 text-slate-300 hover:text-rose-400 transition-colors cursor-pointer"
+                  title={lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}
+                  aria-label={lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal('login')}
+                className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#07182D] font-bold text-[11px] sm:text-xs whitespace-nowrap transition-colors cursor-pointer shadow-xs"
+              >
+                <User className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === 'ar' ? 'دخول / تسجيل' : 'Sign in'}</span>
+              </button>
+            )}
+
             {/* Theme Toggle (Light / Dark) */}
             <button
               onClick={toggleTheme}
@@ -181,8 +211,34 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath: propPath, navigate:
             </button>
           </div>
 
-          {/* 4. MOBILE MENU TRIGGER */}
-          <div className="flex items-center gap-2 xl:hidden">
+          {/* 4. MOBILE MENU TRIGGER (Student Auth stays visible in header) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 xl:hidden shrink-0">
+            {/* Mobile Student Sign-In / Signed-In Control */}
+            {isStudentSignedIn && student ? (
+              <div className="inline-flex items-center gap-1 h-8 px-2 rounded-xs bg-[#102B4C] border border-[#C5A04B]/45 text-white max-w-[140px]">
+                <User className="w-3.5 h-3.5 text-[#DFC075] shrink-0" />
+                <span className="truncate text-[11px] font-semibold">{student.fullName}</span>
+                <button
+                  type="button"
+                  onClick={signOutStudent}
+                  className="p-0.5 text-slate-300 hover:text-rose-400 shrink-0"
+                  aria-label={lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}
+                >
+                  <LogOut className="w-3 h-3" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal('login')}
+                className="inline-flex items-center gap-1 h-8 px-2 rounded-xs bg-[#C5A04B] text-[#07182D] font-bold text-[11px] whitespace-nowrap shrink-0"
+                aria-label={lang === 'ar' ? 'دخول / تسجيل' : 'Sign in'}
+              >
+                <User className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === 'ar' ? 'دخول / تسجيل' : 'Sign in'}</span>
+              </button>
+            )}
+
             {/* Mobile Theme Toggle */}
             <button
               onClick={toggleTheme}

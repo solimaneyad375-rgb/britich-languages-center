@@ -14,6 +14,10 @@ interface StudentAuthContextType {
   isStudentSignedIn: boolean;
   signInStudent: (student: Student) => StudentSession;
   signOutStudent: () => void;
+  isAuthModalOpen: boolean;
+  authModalTab: 'register' | 'login';
+  openAuthModal: (tab?: 'register' | 'login') => void;
+  closeAuthModal: () => void;
 }
 
 const StudentAuthContext = createContext<StudentAuthContextType | undefined>(undefined);
@@ -34,6 +38,8 @@ function readSession(): StudentSession | null {
 
 export const StudentAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [student, setStudent] = useState<StudentSession | null>(() => readSession());
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalTab, setAuthModalTab] = useState<'register' | 'login'>('register');
 
   useEffect(() => {
     const sync = () => setStudent(readSession());
@@ -71,6 +77,15 @@ export const StudentAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
     window.dispatchEvent(new Event('bcl_student_session_updated'));
   };
 
+  const openAuthModal = (tab: 'register' | 'login' = 'register') => {
+    setAuthModalTab(tab);
+    setIsAuthModalOpen(true);
+  };
+
+  const closeAuthModal = () => {
+    setIsAuthModalOpen(false);
+  };
+
   return (
     <StudentAuthContext.Provider
       value={{
@@ -78,6 +93,10 @@ export const StudentAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
         isStudentSignedIn: !!student,
         signInStudent,
         signOutStudent,
+        isAuthModalOpen,
+        authModalTab,
+        openAuthModal,
+        closeAuthModal,
       }}
     >
       {children}

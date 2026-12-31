@@ -217,20 +217,17 @@ export const ServicesSection: React.FC = () => {
               }}
               className="group relative rounded-sm p-3.5 bg-[#102B4C]/50 border border-[#C9A34A]/40 hover:border-[#C9A34A] shadow-xl transition-all duration-300 cursor-pointer overflow-hidden"
             >
-              {/* Certificate Inner Preview Frame */}
-              <div className="relative bg-[#FAF8F2] rounded-xs border border-[#C9A34A]/30 overflow-hidden shadow-sm aspect-[1.414/1] flex items-center justify-center">
-                <img
-                  src={getAssetUrl('assets/editorial/official-custom-certificate.webp')}
-                  alt={lang === 'ar' ? 'نموذج وثيقة التخرج الرسمية' : 'Official Certificate Specimen'}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = getAssetUrl('assets/editorial/certificate-sample.webp');
-                  }}
+              {/* Certificate Inner Preview Frame (New Certificate Component) */}
+              <div className="relative bg-white rounded-xs border border-[#C9A34A]/30 overflow-hidden shadow-sm">
+                <AcademicCertificateDocument
+                  certificate={sampleSpecimenCertificate}
+                  isSample={true}
+                  responsive={true}
+                  lang={lang}
+                  className="w-full"
                 />
               </div>
-              <div className="pt-2.5 flex items-center justify-between text-[11px] font-mono text-[#DFC075]">
-                <span>SAMPLE PREVIEW — نموذج توضيحي معتمد</span>
+              <div className="pt-2.5 flex items-center justify-end text-[11px] font-mono text-[#DFC075]">
                 <span className="group-hover:underline flex items-center gap-1 font-sans">
                   {lang === 'ar' ? 'استعراض الشهادات ←' : 'View Certificates →'}
                 </span>
@@ -301,6 +298,7 @@ export const ServicesSection: React.FC = () => {
                       certificate={sampleSpecimenCertificate}
                       isSample={true}
                       responsive={true}
+                      lang={lang}
                       className="w-full"
                     />
                   </div>

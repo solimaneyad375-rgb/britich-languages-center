@@ -10,6 +10,7 @@ import { useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { LeadershipSection } from './components/LeadershipSection';
+import { StudentAuthModal } from './components/StudentAuthModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -136,6 +137,9 @@ const AppLayout: React.FC = () => {
           <Footer />
         </div>
       )}
+
+      {/* Global Student Registration / Sign-In Modal */}
+      <StudentAuthModal />
     </div>
   );
 };

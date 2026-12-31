@@ -11,7 +11,6 @@ import { useStudentAuth } from '../context/StudentAuthContext';
 import { storage } from '../services/storage';
 import { Certificate, PublicVerificationResponse } from '../types';
 import { getAssetUrl } from '../utils/assets';
-import { StudentAuthPanel } from '../components/StudentAuthPanel';
 import { AcademicCertificateDocument } from '../components/AcademicCertificateDocument';
 import {
   CheckCircle2,
@@ -22,6 +21,7 @@ import {
   Loader2,
   ShieldCheck,
   UserCheck,
+  LogIn,
 } from 'lucide-react';
 
 interface VerifyPageProps {
@@ -56,7 +56,7 @@ function certToPublicResponse(cert: Certificate): PublicVerificationResponse {
 
 export const VerifyPage: React.FC<VerifyPageProps> = () => {
   const { lang } = useLanguage();
-  const { student, isStudentSignedIn, signOutStudent } = useStudentAuth();
+  const { student, isStudentSignedIn, signOutStudent, openAuthModal } = useStudentAuth();
   const certificateRef = useRef<HTMLDivElement | null>(null);
 
   const [code, setCode] = useState('');
@@ -153,35 +153,41 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     }
   };
 
-  // GATE: No student signed in -> show registration / sign-in panel instead of code input
+  // GATE: No student signed in -> show single sign-in button opening the shared modal
   if (!isStudentSignedIn || !student) {
     return (
       <div className="pt-28 pb-20 min-h-screen bg-[#07172B] flex flex-col items-center justify-center px-4 sm:px-6 relative overflow-hidden transition-colors duration-200">
-        <div className="w-full max-w-3xl mx-auto space-y-6 relative z-10">
-          <div className="text-center space-y-3">
-            <div className="flex justify-center">
-              <img
-                src={getAssetUrl('assets/logo-trimmed.webp')}
-                alt="British Center for Languages"
-                width={96}
-                height={96}
-                className="h-16 sm:h-20 w-auto object-contain drop-shadow-md"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = getAssetUrl('assets/logo-trimmed.png');
-                }}
-              />
-            </div>
+        <div className="w-full max-w-xl mx-auto bg-[#0A1F38]/95 border border-[#C5A04B]/35 rounded-xs p-8 sm:p-12 shadow-2xl text-center space-y-6 relative z-10">
+          <div className="flex justify-center">
+            <img
+              src={getAssetUrl('assets/logo-trimmed.webp')}
+              alt="British Center for Languages"
+              width={96}
+              height={96}
+              className="h-16 sm:h-20 w-auto object-contain drop-shadow-md"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = getAssetUrl('assets/logo-trimmed.png');
+              }}
+            />
+          </div>
+          <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white">
-              {lang === 'ar' ? 'التحقق من الاعتماد وإصدار الشهادة' : 'Accreditation Verification & Certificate Issuance'}
+              {lang === 'ar' ? 'التحقق من الاعتماد' : 'Accreditation Verification'}
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+            <p className="text-sm sm:text-base text-slate-300 max-w-md mx-auto">
               {lang === 'ar'
-                ? 'يرجى تسجيل حساب طالب جديد أو تسجيل الدخول أولاً لتتمكن من إدخال رمز التحقق وإصدار شهادتك المعتمدة باسمك الكامل.'
-                : 'Please register a new student account or sign in first to enter your verification code and issue your accredited certificate.'}
+                ? 'يرجى تسجيل الدخول بحساب الطالب أولاً للتحقق من الرمز وإصدار شهادتك المعتمدة.'
+                : 'Please sign in with your student account first to verify your code and issue your accredited certificate.'}
             </p>
           </div>
-
-          <StudentAuthPanel defaultTab="register" redirectToVerify={false} />
+          <button
+            type="button"
+            onClick={() => openAuthModal('login')}
+            className="px-7 py-3.5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-sm sm:text-base shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-serif"
+          >
+            <LogIn className="w-5 h-5" />
+            <span>{lang === 'ar' ? 'سجل دخول للتحقق' : 'Sign in to verify'}</span>
+          </button>
         </div>
       </div>
     );

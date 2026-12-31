@@ -106,6 +106,7 @@ export const HomepageCertificateShowcase: React.FC = () => {
                 certificate={sampleSpecimenCertificate}
                 isSample={true}
                 responsive={true}
+                lang={lang}
                 className="w-full"
               />
 

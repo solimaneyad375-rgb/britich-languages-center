@@ -7,7 +7,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Hero } from '../components/Hero';
-import { StudentAuthPanel } from '../components/StudentAuthPanel';
 import { ServicesHighlightStrip } from '../components/ServicesHighlightStrip';
 import { AboutSection } from '../components/AboutSection';
 import { ServicesSection } from '../components/ServicesSection';
@@ -29,13 +28,6 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate: propNavigate }) =>
 
   return (
     <div className="bg-white dark:bg-[#07182D] text-[#102F5C] dark:text-[#F8F9FC] transition-colors duration-200">
-      {/* 0. Public Student Registration & Sign-In Panel (Above Hero) */}
-      <section className="pt-20 sm:pt-24 pb-4 bg-[#07182D] border-b border-[#C5A04B]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StudentAuthPanel compact={true} defaultTab="register" redirectToVerify={true} />
-        </div>
-      </section>
-
       {/* 1. Full-Width Big Ben Hero Section */}
       <Hero navigate={navigate} />
 
