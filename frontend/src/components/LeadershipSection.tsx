@@ -21,7 +21,7 @@ export const LeadershipSection: React.FC = () => {
           <div className="text-center sm:text-left space-y-3">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-xs bg-[#102F5C]/10 dark:bg-[#152B49] border border-[#C5A04B]/35 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#C5A04B]" />
-              <span className="text-xs font-mono font-bold tracking-widest text-[#C5A04B] dark:text-[#DFC075] uppercase">
+              <span className="label-latin text-[#C5A04B] dark:text-[#DFC075]">
                 Institutional Leadership
               </span>
             </div>
@@ -57,7 +57,7 @@ export const LeadershipSection: React.FC = () => {
                     }}
                   />
                 </div>
-                <div className="mt-2.5 inline-flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider text-[#C5A04B] dark:text-[#DFC075] uppercase">
+                <div className="mt-2.5 inline-flex items-center gap-1.5 label-latin text-[#C5A04B] dark:text-[#DFC075]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Official Seal</span>
                 </div>
@@ -66,7 +66,7 @@ export const LeadershipSection: React.FC = () => {
               {/* Management Profile Typography */}
               <div className="flex-1 text-center sm:text-left space-y-4">
                 <div className="space-y-1.5">
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#C5A04B] dark:text-[#DFC075] uppercase block">
+                  <span className="label-latin text-[#C5A04B] dark:text-[#DFC075] block">
                     Office of the Director
                   </span>
                   {/* Exact Full Name */}
@@ -83,14 +83,14 @@ export const LeadershipSection: React.FC = () => {
                 </div>
 
                 {/* Institutional Verification Details (English Only) */}
-                <div className="pt-4 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-slate-600 dark:text-[#AAB8CB]">
+                <div className="pt-4 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 label-latin text-slate-600 dark:text-[#AAB8CB]">
                   <div className="flex items-center gap-2 justify-center sm:justify-start">
                     <Building2 className="w-3.5 h-3.5 text-[#C5A04B] shrink-0" />
-                    <span>Companies House: 16605467</span>
+                    <span>Companies House 16605467</span>
                   </div>
                   <div className="flex items-center gap-2 justify-center sm:justify-start">
                     <Award className="w-3.5 h-3.5 text-[#C5A04B] shrink-0" />
-                    <span>UKRLP Reference: 10099520</span>
+                    <span>UKRLP 10099520</span>
                   </div>
                 </div>
               </div>

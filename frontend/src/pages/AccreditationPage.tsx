@@ -70,7 +70,7 @@ export const AccreditationPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-start space-y-4">
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-[#C5A04B]" />
-            <span className="text-xs font-bold tracking-widest text-[#C5A04B] dark:text-[#DFC075] uppercase font-mono">
+            <span className={lang === 'ar' ? 'label-ar text-[#C5A04B] dark:text-[#DFC075]' : 'label-latin text-[#C5A04B] dark:text-[#DFC075]'}>
               {lang === 'ar' ? 'الاعتماد الرسمي' : 'OFFICIAL ACCREDITATION'}
             </span>
           </div>
@@ -119,7 +119,7 @@ export const AccreditationPage: React.FC = () => {
                 <span>{lang === 'ar' ? 'عرض بالحجم الكامل' : 'View Full Size'}</span>
               </div>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 text-center font-mono">
+            <p className={`text-slate-500 dark:text-slate-400 text-center ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
               {lang === 'ar'
                 ? 'اضغط على الصورة لفتح الشهادة بالحجم الكامل'
                 : 'Click the image to open the certificate in full size'}
@@ -134,7 +134,7 @@ export const AccreditationPage: React.FC = () => {
                   <ShieldCheck className="w-5 h-5 text-[#C5A04B] dark:text-[#DFC075]" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#C5A04B] dark:text-[#DFC075] uppercase block">
+                  <span className={`block text-[#C5A04B] dark:text-[#DFC075] ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
                     {lang === 'ar' ? 'بيانات الشهادة المعتمدة' : 'Certificate Particulars'}
                   </span>
                   <h2 className="text-lg font-bold font-serif text-[#102F5C] dark:text-white">
@@ -153,7 +153,7 @@ export const AccreditationPage: React.FC = () => {
                     >
                       <Icon className="w-4 h-4 text-[#C5A04B] dark:text-[#DFC075] shrink-0 mt-1" />
                       <div className="space-y-0.5 min-w-0">
-                        <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <div className={`text-slate-500 dark:text-slate-400 ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
                           {lang === 'ar' ? item.labelAr : item.labelEn}
                         </div>
                         <div className="text-sm font-bold text-[#102F5C] dark:text-white break-words">
@@ -170,8 +170,8 @@ export const AccreditationPage: React.FC = () => {
                   {lang === 'ar' ? 'مديرة المركز:' : 'Center Director:'}{' '}
                   <span>{lang === 'ar' ? 'صفاء مسعود' : 'Safaa Masoud Mohamed Mahmoud'}</span>
                 </div>
-                <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                  UKRLP: 10099520 • https://UKRLP.CO.UK
+                <div className="label-latin text-slate-500 dark:text-slate-400">
+                  UKRLP 10099520 • https://UKRLP.CO.UK
                 </div>
               </div>
 

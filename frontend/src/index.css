@@ -204,6 +204,25 @@ html.dark .dark-luxury-card:hover {
   opacity: 0.35;
 }
 
+/* Small-Label Typography Roles */
+.label-latin {
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+}
+
+.label-ar {
+  font-family: 'IBM Plex Sans Arabic', 'Alexandria', sans-serif !important;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: normal !important;
+  text-transform: none;
+}
+
 /* Hero Staggered Subtle Entrance Keyframes */
 @keyframes heroFadeUp {
   0% {

@@ -65,10 +65,10 @@ export const Footer: React.FC<FooterProps> = ({ navigate: propNavigate }) => {
               </p>
             </div>
 
-            <div className="pt-2 text-xs text-slate-300 font-mono space-y-1">
-              <div className="text-[#DFC075] font-semibold">UK STATUTORY REGISTRATIONS:</div>
-              <div>Companies House: <span className="text-white">16605467</span></div>
-              <div>UKRLP Provider: <span className="text-white">10099520</span></div>
+            <div className="pt-2 text-slate-300 space-y-1">
+              <div className="label-latin text-[#DFC075]">UK STATUTORY REGISTRATIONS</div>
+              <div className="label-latin">Companies House <span className="text-white">16605467</span></div>
+              <div className="label-latin">UKRLP <span className="text-white">10099520</span></div>
             </div>
           </div>
 
@@ -196,8 +196,8 @@ export const Footer: React.FC<FooterProps> = ({ navigate: propNavigate }) => {
         </div>
 
         {/* Footer Bottom Bar with Speed Up Company Attribution */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center md:text-start">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-center md:text-start">
+          <div className={`flex flex-wrap items-center justify-center md:justify-start gap-1.5 ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
             <span>© {new Date().getFullYear()} British Center for Languages. All Rights Reserved.</span>
             <span className="text-slate-600 hidden sm:inline">•</span>
             <span>
@@ -215,8 +215,8 @@ export const Footer: React.FC<FooterProps> = ({ navigate: propNavigate }) => {
             </span>
           </div>
 
-          <div className="text-slate-400">
-            UKRLP: 10099520 • Companies House: 16605467
+          <div className="label-latin text-slate-400">
+            UKRLP 10099520 • Companies House 16605467
           </div>
         </div>
       </div>

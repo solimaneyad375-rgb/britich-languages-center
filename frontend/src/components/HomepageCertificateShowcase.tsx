@@ -122,13 +122,13 @@ export const HomepageCertificateShowcase: React.FC = () => {
             </div>
 
             {/* Bottom Caption Bar */}
-            <div className="pt-3 px-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+            <div className="pt-3 px-1 flex flex-wrap items-center justify-between gap-2 label-latin text-slate-400">
               <div className="flex items-center gap-2">
                 <Award className="w-3.5 h-3.5 text-[#C5A04B]" />
-                <span>UK Register of Learning Providers (UKRLP: 10099520)</span>
+                <span>UKRLP 10099520</span>
               </div>
               <div className="text-slate-400">
-                Companies House Registration No. 16605467
+                Companies House 16605467
               </div>
             </div>
           </div>

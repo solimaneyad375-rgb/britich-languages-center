@@ -26,7 +26,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-start space-y-4">
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-[#C5A04B]" />
-            <span className="text-xs font-bold tracking-widest text-[#C5A04B] dark:text-[#DFC075] uppercase font-mono">
+            <span className="label-latin text-[#C5A04B] dark:text-[#DFC075]">
               ABOUT THE INSTITUTION
             </span>
           </div>
@@ -68,7 +68,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
             <div className="lg:col-span-6 space-y-6 text-start order-1 lg:order-2">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-0.5 bg-[#C5A04B]" />
-                <span className="text-xs font-bold tracking-widest text-[#C5A04B] dark:text-[#DFC075] uppercase font-mono">
+                <span className={lang === 'ar' ? 'label-ar text-[#C5A04B] dark:text-[#DFC075]' : 'label-latin text-[#C5A04B] dark:text-[#DFC075]'}>
                   {lang === 'ar' ? 'الملف التعريفي والريادة' : 'INSTITUTIONAL PROFILE & PILLARS'}
                 </span>
               </div>
@@ -85,9 +85,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
                   : 'British Center for Languages operates on a clear strategic vision dedicated to bridging the divide between theoretical instruction and professional industry standards, delivering specialized diplomas rooted in established academic rigor.'}
               </p>
 
-              <div className="pt-2 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-start font-mono text-xs">
+              <div className="pt-2 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-start">
                 <div className="p-3 bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] rounded-xs">
-                  <span className="text-[#C5A04B] dark:text-[#DFC075] font-bold block text-xs uppercase">
+                  <span className={`block text-[#C5A04B] dark:text-[#DFC075] ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
                     {lang === 'ar' ? 'مديرة المركز' : 'Center Director'}
                   </span>
                   <span className="text-[#102F5C] dark:text-white font-serif font-bold text-sm block mt-1">
@@ -95,12 +95,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
                   </span>
                 </div>
                 <div className="p-3 bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] rounded-xs">
-                  <span className="text-[#C5A04B] dark:text-[#DFC075] font-bold block text-sm">UK COOPERATION</span>
-                  <span className="text-slate-600 dark:text-slate-300 text-[11px] block mt-1">Companies House: 16605467</span>
+                  <span className="label-latin text-[#C5A04B] dark:text-[#DFC075] block">UK COOPERATION</span>
+                  <span className="label-latin text-slate-600 dark:text-slate-300 block mt-1">Companies House 16605467</span>
                 </div>
                 <div className="p-3 bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] rounded-xs">
-                  <span className="text-[#C5A04B] dark:text-[#DFC075] font-bold block text-sm">LEARNING PROVIDER</span>
-                  <span className="text-slate-600 dark:text-slate-300 text-[11px] block mt-1">UKRLP Ref: 10099520</span>
+                  <span className="label-latin text-[#C5A04B] dark:text-[#DFC075] block">LEARNING PROVIDER</span>
+                  <span className="label-latin text-slate-600 dark:text-slate-300 block mt-1">UKRLP 10099520</span>
                 </div>
               </div>
             </div>
@@ -116,7 +116,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-start">
             <div className="p-6 bg-white dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] space-y-3 dark-luxury-card rounded-xs shadow-xs dark:shadow-none hover:shadow-md transition-all">
-              <span className="text-xs font-mono font-bold text-[#C5A04B] dark:text-[#DFC075]">01 / GOVERNANCE</span>
+              <span className="label-latin text-[#C5A04B] dark:text-[#DFC075]">01 / GOVERNANCE</span>
               <h3 className="text-base font-bold text-[#102F5C] dark:text-white">
                 {lang === 'ar' ? 'الحوكمة والأصالة المؤسسية' : 'Institutional Governance'}
               </h3>
@@ -128,7 +128,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
             </div>
 
             <div className="p-6 bg-white dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] space-y-3 dark-luxury-card rounded-xs shadow-xs dark:shadow-none hover:shadow-md transition-all">
-              <span className="text-xs font-mono font-bold text-[#C5A04B] dark:text-[#DFC075]">02 / ALLIANCES</span>
+              <span className="label-latin text-[#C5A04B] dark:text-[#DFC075]">02 / ALLIANCES</span>
               <h3 className="text-base font-bold text-[#102F5C] dark:text-white">
                 {lang === 'ar' ? 'اتفاقيات التعاون الدولي' : 'Strategic Alliances'}
               </h3>
@@ -140,7 +140,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
             </div>
 
             <div className="p-6 bg-white dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] space-y-3 dark-luxury-card rounded-xs shadow-xs dark:shadow-none hover:shadow-md transition-all">
-              <span className="text-xs font-mono font-bold text-[#C5A04B] dark:text-[#DFC075]">03 / VERIFICATION</span>
+              <span className="label-latin text-[#C5A04B] dark:text-[#DFC075]">03 / VERIFICATION</span>
               <h3 className="text-base font-bold text-[#102F5C] dark:text-white">
                 {lang === 'ar' ? 'الموثوقية والتحقق الرقمي' : 'Verification Integrity'}
               </h3>

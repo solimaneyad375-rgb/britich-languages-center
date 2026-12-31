@@ -302,7 +302,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath: propPath, navigate:
               <Lock className="w-3.5 h-3.5 text-[#C9A34A]" />
               <span>{lang === 'ar' ? 'بوابة الإدارة والتسجيل' : 'Institutional Admin Portal'}</span>
             </button>
-            <span className="font-mono text-[10px] text-slate-400">UKRLP: 10099520</span>
+            <span className="label-latin text-slate-400">UKRLP 10099520</span>
           </div>
         </div>
       )}

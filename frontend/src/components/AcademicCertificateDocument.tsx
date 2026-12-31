@@ -283,8 +283,8 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
               <div className="text-[10.5px] font-bold tracking-[0.08em] uppercase text-[#1F2937]">
                 BRITISH INTERNATIONAL EDUCATION INSTITUTE • ACCREDITATION DIVISION LONDON, UNITED KINGDOM
               </div>
-              <div className="text-[11px] font-bold tracking-wider text-[#0A1E36]" dir="ltr">
-                UKRLP: 10099520 &nbsp;|&nbsp; https://UKRLP.CO.UK
+              <div className="label-latin text-[#0A1E36]" dir="ltr">
+                UKRLP 10099520 &nbsp;|&nbsp; https://UKRLP.CO.UK
               </div>
             </div>
 

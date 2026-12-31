@@ -961,7 +961,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
             {/* 1. Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(197,160,75,0.2)] pb-5">
               <div>
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#C5A04B]/15 border border-[#C5A04B]/30 text-[#DFC075] text-[11px] font-mono font-bold mb-1.5 uppercase">
+                <div className={`inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#C5A04B]/15 border border-[#C5A04B]/30 text-[#DFC075] mb-1.5 ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
                   <ShieldCheck className="w-3.5 h-3.5 text-[#DFC075]" />
                   <span>{lang === 'ar' ? 'نظام التحقق الرسمي المعتمد' : 'Official Verification System'}</span>
                 </div>

@@ -66,7 +66,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-start space-y-4">
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 bg-[#C5A04B]" />
-            <span className="text-xs font-bold tracking-widest text-[#C5A04B] uppercase font-mono">
+            <span className="label-latin text-[#C5A04B]">
               INSTITUTIONAL CONTACT
             </span>
           </div>
@@ -89,7 +89,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] p-8 space-y-6 rounded-xs shadow-md dark:shadow-xl transition-colors">
               <div className="pb-4 border-b border-gray-200 dark:border-[rgba(197,160,75,0.2)]">
-                <span className="text-xs font-mono font-bold text-[#C5A04B] uppercase block mb-1">
+                <span className="label-latin text-[#C5A04B] block mb-1">
                   OFFICIAL REGISTRAR DESK
                 </span>
                 <h3 className="text-lg font-bold text-[#102F5C] dark:text-white font-serif">
@@ -131,7 +131,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
                 </div>
 
                 <div className="pt-3 border-t border-gray-200 dark:border-[rgba(197,160,75,0.2)]">
-                  <span className="text-[11px] font-mono font-bold text-[#C5A04B] uppercase block mb-0.5">
+                  <span className={`block mb-0.5 text-[#C5A04B] ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
                     {lang === 'ar' ? 'مديرة المركز' : 'Center Director'}
                   </span>
                   <span className="text-sm font-bold text-[#102F5C] dark:text-white font-serif block">
@@ -140,9 +140,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-200 dark:border-[rgba(197,160,75,0.2)] text-xs text-slate-500 dark:text-slate-400 font-mono space-y-1">
-                <div>UKRLP: 10099520</div>
-                <div>Companies House: 16605467</div>
+              <div className="pt-4 border-t border-gray-200 dark:border-[rgba(197,160,75,0.2)] label-latin text-slate-500 dark:text-slate-400 space-y-1.5">
+                <div>UKRLP 10099520</div>
+                <div>Companies House 16605467</div>
               </div>
             </div>
           </div>
