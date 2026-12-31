@@ -33,7 +33,6 @@ interface StudentAuthPanelProps {
 }
 
 export const StudentAuthPanel: React.FC<StudentAuthPanelProps> = ({
-  compact = false,
   onSuccess,
   defaultTab = 'register',
   redirectToVerify = true,
@@ -168,56 +167,60 @@ export const StudentAuthPanel: React.FC<StudentAuthPanelProps> = ({
     }
   };
 
-  // Signed-in compact state
+  // Consistent input styling (44px height, same radius/border/bg/padding)
+  const inputBaseClass =
+    'w-full h-[44px] rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/35 text-sm text-[#102F5C] dark:text-white placeholder:text-slate-400 focus:border-[#C5A04B] focus:ring-1 focus:ring-[#C5A04B]/40 focus:outline-none transition-colors box-border';
+
+  const labelClass = 'block text-xs font-bold text-[#102F5C] dark:text-[#DFC075] text-start mb-1.5';
+
+  // Signed-in state
   if (isStudentSignedIn && student) {
     return (
       <div
-        className={`w-full bg-[#0A1F38] border border-[#C5A04B]/45 rounded-xs shadow-lg text-white ${
-          compact ? 'px-4 py-3 sm:px-6 sm:py-4' : 'p-6 sm:p-8'
-        }`}
+        dir={isRtl ? 'rtl' : 'ltr'}
+        className="w-full max-w-[480px] mx-auto bg-[#0A1F38] border border-[#C5A04B]/45 rounded-xs shadow-xl text-white p-6 space-y-5 box-border overflow-x-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-start">
-            <div className="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+        <div className="flex items-center gap-3 text-start">
+          <div className="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11px] font-mono text-[#DFC075] uppercase tracking-wider">
+              {lang === 'ar' ? 'تم تسجيل دخول الطالب' : 'Student Signed In'}
             </div>
-            <div>
-              <div className="text-xs font-mono text-[#DFC075] uppercase tracking-wider">
-                {lang === 'ar' ? 'تم تسجيل دخول الطالب' : 'Student Signed In'}
-              </div>
-              <div className="text-sm sm:text-base font-bold font-serif text-white">
-                {student.fullName}
-              </div>
-              <div className="text-[11px] text-slate-300 font-mono">
-                @{student.username} {student.phone ? `• ${student.phone}` : ''}
-              </div>
+            <div className="text-base font-bold font-serif text-white truncate">
+              {student.fullName}
+            </div>
+            <div className="text-xs text-slate-300 font-mono truncate">
+              @{student.username} {student.phone ? `• ${student.phone}` : ''}
             </div>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {redirectToVerify && (
-              <button
-                type="button"
-                onClick={() => {
-                  navigate('/verify');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-4 py-2 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>{lang === 'ar' ? 'الانتقال لصفحة التحقق' : 'Go to Verification'}</span>
-                <ArrowIcon className="w-3.5 h-3.5" />
-              </button>
-            )}
+        <div className="flex flex-col gap-2.5">
+          {redirectToVerify && (
             <button
               type="button"
-              onClick={signOutStudent}
-              className="px-3.5 py-2 rounded-xs bg-[#152B49] hover:bg-rose-900/60 text-slate-200 hover:text-white border border-white/15 hover:border-rose-500/50 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              onClick={() => {
+                if (onSuccess) onSuccess();
+                navigate('/verify');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="w-full h-[44px] rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>{lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}</span>
+              <ShieldCheck className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'الانتقال لصفحة التحقق' : 'Go to Verification'}</span>
+              <ArrowIcon className="w-4 h-4" />
             </button>
-          </div>
+          )}
+          <button
+            type="button"
+            onClick={signOutStudent}
+            className="w-full h-[44px] rounded-xs bg-[#152B49] hover:bg-rose-900/60 text-slate-200 hover:text-white border border-white/15 hover:border-rose-500/50 text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>{lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}</span>
+          </button>
         </div>
       </div>
     );
@@ -225,263 +228,271 @@ export const StudentAuthPanel: React.FC<StudentAuthPanelProps> = ({
 
   return (
     <div
-      className={`w-full bg-white dark:bg-[#0A1F38] border border-gray-200 dark:border-[#C5A04B]/40 rounded-xs shadow-xl text-[#102F5C] dark:text-white transition-colors ${
-        compact ? 'p-4 sm:p-6' : 'p-6 sm:p-8'
-      }`}
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="w-full max-w-[480px] mx-auto bg-white dark:bg-[#0A1F38] border border-gray-200 dark:border-[#C5A04B]/40 rounded-xs shadow-xl text-[#102F5C] dark:text-white p-6 box-border overflow-x-hidden transition-colors"
     >
-      {/* Header & Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-gray-200 dark:border-white/10">
-        <div className="text-start">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C5A04B] dark:text-[#DFC075] uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{lang === 'ar' ? 'بوابة الطلاب' : 'Student Portal'}</span>
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold font-serif text-[#102F5C] dark:text-white mt-0.5">
-            {tab === 'register'
-              ? lang === 'ar'
-                ? 'تسجيل حساب طالب جديد'
-                : 'Public Student Registration'
-              : lang === 'ar'
-              ? 'دخول الطالب'
-              : 'Student Sign In'}
-          </h2>
-        </div>
-
-        {/* Tab Switcher */}
-        <div className="inline-flex p-1 rounded-xs bg-slate-100 dark:bg-[#07182D] border border-gray-200 dark:border-white/10 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setTab('register');
-              clearErrors();
-            }}
-            className={`px-3.5 py-1.5 rounded-xs text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
-              tab === 'register'
-                ? 'bg-[#C5A04B] text-[#08182E] shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:text-[#102F5C] dark:hover:text-white'
-            }`}
-          >
-            <UserPlus className="w-3.5 h-3.5" />
-            <span>{lang === 'ar' ? 'تسجيل حساب جديد' : 'Register'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTab('login');
-              clearErrors();
-            }}
-            className={`px-3.5 py-1.5 rounded-xs text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
-              tab === 'login'
-                ? 'bg-[#C5A04B] text-[#08182E] shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:text-[#102F5C] dark:hover:text-white'
-            }`}
-          >
-            <LogIn className="w-3.5 h-3.5" />
-            <span>{lang === 'ar' ? 'دخول الطالب' : 'Student Sign In'}</span>
-          </button>
-        </div>
+      {/* Single Tab Row (no duplicated heading) */}
+      <div className="grid grid-cols-2 gap-1 p-1 mb-5 rounded-xs bg-slate-100 dark:bg-[#07182D] border border-gray-200 dark:border-white/10">
+        <button
+          type="button"
+          onClick={() => {
+            setTab('register');
+            clearErrors();
+          }}
+          className={`h-[38px] px-2 rounded-xs text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
+            tab === 'register'
+              ? 'bg-[#C5A04B] text-[#08182E] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-[#102F5C] dark:hover:text-white'
+          }`}
+        >
+          <UserPlus className="w-4 h-4 shrink-0" />
+          <span>{lang === 'ar' ? 'تسجيل حساب جديد' : 'Register'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setTab('login');
+            clearErrors();
+          }}
+          className={`h-[38px] px-2 rounded-xs text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
+            tab === 'login'
+              ? 'bg-[#C5A04B] text-[#08182E] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-[#102F5C] dark:hover:text-white'
+          }`}
+        >
+          <LogIn className="w-4 h-4 shrink-0" />
+          <span>{lang === 'ar' ? 'دخول الطالب' : 'Student Sign In'}</span>
+        </button>
       </div>
 
-      {/* General Error */}
+      {/* General Error Alert */}
       {error && (
-        <div className="mb-4 p-3 rounded-xs bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200 text-xs font-semibold flex items-center gap-2 text-start">
-          <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+        <div className="mb-4 p-3 rounded-xs bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200 text-xs font-semibold flex items-start gap-2 text-start">
+          <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       {tab === 'register' ? (
         <form onSubmit={handleRegister} className="space-y-4 text-start" noValidate>
-          <div className="grid grid-cols-1 gap-3.5">
-            {/* Full Name */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'الاسم بالكامل *' : 'Full Name *'}
-              </label>
-              <div className="relative">
-                <User className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder={lang === 'ar' ? 'اكتب اسمك الكامل كما يظهر بالشهادة' : 'Full name as it appears on certificate'}
-                  className="w-full ps-9 pe-3 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-              </div>
-              {fieldErrors.fullName && (
-                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{fieldErrors.fullName}</p>
-              )}
+          {/* 1. Full Name */}
+          <div>
+            <label htmlFor="bcl-reg-fullname" className={labelClass}>
+              {lang === 'ar' ? 'الاسم بالكامل' : 'Full Name'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <User className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-reg-fullname"
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder={lang === 'ar' ? 'الاسم الكامل كما يظهر بالشهادة' : 'Full name as on certificate'}
+                className={`${inputBaseClass} ps-10 pe-3.5`}
+                autoComplete="name"
+              />
             </div>
+            {fieldErrors.fullName && (
+              <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-medium text-start">
+                {fieldErrors.fullName}
+              </p>
+            )}
+          </div>
 
-            {/* Username */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'اسم المستخدم *' : 'Username *'}
-              </label>
-              <div className="relative">
-                <span className="text-[#C5A04B] font-mono text-sm font-bold absolute inset-y-0 start-3 flex items-center pointer-events-none">
-                  @
-                </span>
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder={lang === 'ar' ? 'مثال: ahmed_ali' : 'e.g. ahmed_ali'}
-                  dir="ltr"
-                  className="w-full ps-9 pe-3 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-              </div>
-              {fieldErrors.username && (
-                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{fieldErrors.username}</p>
-              )}
+          {/* 2. Username */}
+          <div>
+            <label htmlFor="bcl-reg-username" className={labelClass}>
+              {lang === 'ar' ? 'اسم المستخدم' : 'Username'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <span className="text-[#C5A04B] font-mono text-sm font-bold absolute inset-y-0 start-3.5 flex items-center pointer-events-none">
+                @
+              </span>
+              <input
+                id="bcl-reg-username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder={lang === 'ar' ? 'مثال: ahmed_ali' : 'e.g. ahmed_ali'}
+                className={`${inputBaseClass} ps-10 pe-3.5 text-start`}
+                autoComplete="username"
+              />
             </div>
+            {fieldErrors.username && (
+              <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-medium text-start">
+                {fieldErrors.username}
+              </p>
+            )}
+          </div>
 
-            {/* Phone */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'رقم التليفون *' : 'Phone Number *'}
-              </label>
-              <div className="relative">
-                <Phone className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="01XXXXXXXXX"
-                  dir="ltr"
-                  className="w-full ps-9 pe-3 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-              </div>
-              {fieldErrors.phone && (
-                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{fieldErrors.phone}</p>
-              )}
+          {/* 3. Phone Number */}
+          <div>
+            <label htmlFor="bcl-reg-phone" className={labelClass}>
+              {lang === 'ar' ? 'رقم التليفون' : 'Phone Number'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <Phone className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-reg-phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={lang === 'ar' ? 'أدخل رقم التليفون' : 'Enter phone number'}
+                className={`${inputBaseClass} ps-10 pe-3.5 text-start`}
+                autoComplete="tel"
+              />
             </div>
+            {fieldErrors.phone && (
+              <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-medium text-start">
+                {fieldErrors.phone}
+              </p>
+            )}
+          </div>
 
-            {/* Password */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'كلمة المرور *' : 'Password *'}
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={lang === 'ar' ? '8 أحرف على الأقل' : 'At least 8 characters'}
-                  className="w-full ps-9 pe-9 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 end-2.5 flex items-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
-                >
-                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              {fieldErrors.password && (
-                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{fieldErrors.password}</p>
-              )}
-            </div>
-
-            {/* Confirm Password */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'تأكيد كلمة المرور *' : 'Confirm Password *'}
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type={showConfirmPass ? 'text' : 'password'}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder={lang === 'ar' ? 'أعد كتابة كلمة المرور' : 'Re-enter password'}
-                  className="w-full ps-9 pe-9 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPass(!showConfirmPass)}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 end-2.5 flex items-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
-                >
-                  {showConfirmPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              {fieldErrors.confirmPassword && (
-                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{fieldErrors.confirmPassword}</p>
-              )}
-            </div>
-
-            {/* Submit Button */}
-            <div className={`flex items-end ${compact ? '' : 'sm:col-span-2'}`}>
+          {/* 4. Password */}
+          <div>
+            <label htmlFor="bcl-reg-password" className={labelClass}>
+              {lang === 'ar' ? 'كلمة المرور' : 'Password'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-reg-password"
+                type={showPass ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={lang === 'ar' ? '8 أحرف على الأقل' : 'At least 8 characters'}
+                className={`${inputBaseClass} ps-10 pe-10`}
+                autoComplete="new-password"
+              />
               <button
-                type="submit"
-                className="w-full py-2.5 px-5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                type="button"
+                onClick={() => setShowPass(!showPass)}
+                tabIndex={-1}
+                className="absolute inset-y-0 end-0 w-10 flex items-center justify-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
+                aria-label={showPass ? (lang === 'ar' ? 'إخفاء كلمة المرور' : 'Hide password') : lang === 'ar' ? 'إظهار كلمة المرور' : 'Show password'}
               >
-                <UserPlus className="w-4 h-4" />
-                <span>{lang === 'ar' ? 'تسجيل والمتابعة للتحقق' : 'Register & Continue'}</span>
-                <ArrowIcon className="w-4 h-4" />
+                {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+            {fieldErrors.password && (
+              <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-medium text-start">
+                {fieldErrors.password}
+              </p>
+            )}
+          </div>
+
+          {/* 5. Confirm Password */}
+          <div>
+            <label htmlFor="bcl-reg-confirm-password" className={labelClass}>
+              {lang === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm Password'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-reg-confirm-password"
+                type={showConfirmPass ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder={lang === 'ar' ? 'أعد كتابة كلمة المرور' : 'Re-enter password'}
+                className={`${inputBaseClass} ps-10 pe-10`}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPass(!showConfirmPass)}
+                tabIndex={-1}
+                className="absolute inset-y-0 end-0 w-10 flex items-center justify-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
+                aria-label={showConfirmPass ? (lang === 'ar' ? 'إخفاء كلمة المرور' : 'Hide password') : lang === 'ar' ? 'إظهار كلمة المرور' : 'Show password'}
+              >
+                {showConfirmPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            {fieldErrors.confirmPassword && (
+              <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-medium text-start">
+                {fieldErrors.confirmPassword}
+              </p>
+            )}
+          </div>
+
+          {/* Submit Button (24px top spacing) */}
+          <div className="pt-2">
+            <button
+              type="submit"
+              className="w-full h-[46px] px-5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'تسجيل والمتابعة للتحقق' : 'Register & Continue'}</span>
+              <ArrowIcon className="w-4 h-4" />
+            </button>
           </div>
         </form>
       ) : (
         <form onSubmit={handleLogin} className="space-y-4 text-start" noValidate>
-          <div className="grid grid-cols-1 gap-3.5">
-            {/* Identifier */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'اسم المستخدم أو رقم التليفون *' : 'Username or Phone *'}
-              </label>
-              <div className="relative">
-                <User className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type="text"
-                  value={loginIdentifier}
-                  onChange={(e) => setLoginIdentifier(e.target.value)}
-                  placeholder={lang === 'ar' ? 'اسم المستخدم أو رقم التليفون' : 'Username or phone number'}
-                  className="w-full ps-9 pe-3 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-              </div>
+          {/* 1. Username or Phone */}
+          <div>
+            <label htmlFor="bcl-login-identifier" className={labelClass}>
+              {lang === 'ar' ? 'اسم المستخدم أو رقم التليفون' : 'Username or Phone'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <User className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-login-identifier"
+                type="text"
+                value={loginIdentifier}
+                onChange={(e) => setLoginIdentifier(e.target.value)}
+                placeholder={lang === 'ar' ? 'اسم المستخدم أو رقم التليفون' : 'Username or phone number'}
+                className={`${inputBaseClass} ps-10 pe-3.5`}
+                autoComplete="username"
+              />
             </div>
+          </div>
 
-            {/* Password */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-[#102F5C] dark:text-[#DFC075]">
-                {lang === 'ar' ? 'كلمة المرور *' : 'Password *'}
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3 my-auto pointer-events-none" />
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full ps-9 pe-9 py-2.5 rounded-xs bg-slate-50 dark:bg-[#07182D] border border-gray-300 dark:border-[#C5A04B]/30 text-xs sm:text-sm text-[#102F5C] dark:text-white focus:border-[#C5A04B] focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 end-2.5 flex items-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
-                >
-                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Submit */}
-            <div className="flex items-end">
+          {/* 2. Password */}
+          <div>
+            <label htmlFor="bcl-login-password" className={labelClass}>
+              {lang === 'ar' ? 'كلمة المرور' : 'Password'}{' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-[#C5A04B] absolute inset-y-0 start-3.5 my-auto pointer-events-none" />
+              <input
+                id="bcl-login-password"
+                type={showPass ? 'text' : 'password'}
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="••••••••"
+                className={`${inputBaseClass} ps-10 pe-10`}
+                autoComplete="current-password"
+              />
               <button
-                type="submit"
-                className="w-full py-2.5 px-5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                type="button"
+                onClick={() => setShowPass(!showPass)}
+                tabIndex={-1}
+                className="absolute inset-y-0 end-0 w-10 flex items-center justify-center text-slate-400 hover:text-[#C5A04B] cursor-pointer"
+                aria-label={showPass ? (lang === 'ar' ? 'إخفاء كلمة المرور' : 'Hide password') : lang === 'ar' ? 'إظهار كلمة المرور' : 'Show password'}
               >
-                <LogIn className="w-4 h-4" />
-                <span>{lang === 'ar' ? 'دخول الطالب' : 'Sign In'}</span>
-                <ArrowIcon className="w-4 h-4" />
+                {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+          </div>
+
+          {/* Submit Button (24px top spacing) */}
+          <div className="pt-2">
+            <button
+              type="submit"
+              className="w-full h-[46px] px-5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'دخول الطالب' : 'Sign In'}</span>
+              <ArrowIcon className="w-4 h-4" />
+            </button>
           </div>
         </form>
       )}

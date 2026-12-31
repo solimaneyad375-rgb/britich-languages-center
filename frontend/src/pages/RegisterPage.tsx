@@ -35,7 +35,7 @@ export const RegisterPage: React.FC = () => {
       </section>
 
       {/* Registration / Login Panel */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <section className="max-w-[512px] mx-auto px-4 py-12 sm:py-16">
         <StudentAuthPanel defaultTab="register" redirectToVerify={true} />
       </section>
     </div>

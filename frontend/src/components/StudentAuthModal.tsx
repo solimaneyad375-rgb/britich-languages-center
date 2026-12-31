@@ -11,7 +11,7 @@ import { useStudentAuth } from '../context/StudentAuthContext';
 import { StudentAuthPanel } from './StudentAuthPanel';
 
 export const StudentAuthModal: React.FC = () => {
-  const { lang } = useLanguage();
+  const { lang, isRtl } = useLanguage();
   const { isAuthModalOpen, authModalTab, closeAuthModal } = useStudentAuth();
   const modalRef = useRef<HTMLDivElement | null>(null);
 
@@ -45,7 +45,8 @@ export const StudentAuthModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto no-print"
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto overflow-x-hidden no-print"
       onClick={closeAuthModal}
       role="dialog"
       aria-modal="true"
@@ -53,13 +54,14 @@ export const StudentAuthModal: React.FC = () => {
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-[480px] my-auto rounded-xs shadow-2xl"
+        className="relative w-full max-w-[480px] my-auto rounded-xs shadow-2xl overflow-x-hidden"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Close X button sitting cleanly above the card top-end corner */}
         <button
           type="button"
           onClick={closeAuthModal}
-          className="absolute top-3 end-3 z-20 p-1.5 rounded-xs bg-[#08182E]/90 text-slate-200 hover:text-white hover:bg-rose-700 border border-white/15 transition-colors cursor-pointer"
+          className="mb-2 ms-auto flex items-center justify-center w-8 h-8 rounded-xs bg-[#08182E] text-slate-200 hover:text-white hover:bg-rose-700 border border-[#C5A04B]/40 transition-colors cursor-pointer shadow-md"
           aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
         >
           <X className="w-4 h-4" />
