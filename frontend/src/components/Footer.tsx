@@ -99,6 +99,11 @@ export const Footer: React.FC<FooterProps> = ({ navigate: propNavigate }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('/accreditation')} className="hover:text-white transition-colors cursor-pointer">
+                  {lang === 'ar' ? 'الاعتماد' : 'Accreditation'}
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleNav('/certificates')} className="hover:text-white transition-colors cursor-pointer">
                   {t('navCertificates')}
                 </button>
@@ -170,23 +175,6 @@ export const Footer: React.FC<FooterProps> = ({ navigate: propNavigate }) => {
                 <Mail className="w-4 h-4 text-[#DFC075] shrink-0" />
                 <a href="mailto:info@britishcenter.uk" className="hover:text-white transition-colors">
                   info@britishcenter.uk
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#DFC075] shrink-0" />
-                <a href="tel:+201509949401" dir="ltr" className="hover:text-[#DFC075] font-bold text-white transition-colors">
-                  +20 15 09949401
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a
-                  href="https://wa.me/201509949401"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 transition-colors"
-                >
-                  {lang === 'ar' ? 'واتساب: 09949401 15 20+' : 'WhatsApp: +20 15 09949401'}
                 </a>
               </div>
               <div className="flex items-center gap-2.5 text-slate-400 text-xs">

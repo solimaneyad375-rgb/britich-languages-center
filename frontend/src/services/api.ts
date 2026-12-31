@@ -19,6 +19,11 @@ import {
 } from '../types';
 import { storage } from './storage';
 
+const ADMIN_CREDENTIALS = {
+  username: 'admin@britishcenter.uk',
+  password: '112233',
+};
+
 // Secure Backend API Base URL
 const API_BASE_URL =
   (import.meta as any).env?.VITE_API_BASE_URL ||
@@ -317,16 +322,16 @@ export const api = {
     const trimmedUser = (username || '').trim().toLowerCase();
     const trimmedPass = (password || '').trim();
 
-    // 1. Direct authoritative validation for admin / 12345 (guaranteed instant success on GitHub Pages & static hosting)
-    if (trimmedUser === 'admin' && (trimmedPass === '12345' || password === '12345')) {
+    // Direct authoritative validation against ADMIN_CREDENTIALS constant
+    if (trimmedUser === ADMIN_CREDENTIALS.username && trimmedPass === ADMIN_CREDENTIALS.password) {
       const sessionToken = 'bcl_sec_session_' + Date.now();
       activeAuthToken = sessionToken;
       const adminUser: User = {
         id: 1,
-        username: 'admin',
+        username: ADMIN_CREDENTIALS.username,
         fullName: 'Chief Academic Administrator',
         role: 'SuperAdmin',
-        email: 'admin@britishcenter.uk',
+        email: ADMIN_CREDENTIALS.username,
         createdAt: '2026-01-01T00:00:00Z',
         lastLoginAt: new Date().toISOString(),
       };
@@ -340,33 +345,6 @@ export const api = {
       };
     }
 
-    // 2. Otherwise attempt real backend server if running on localhost
-    try {
-      if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-        const response = await fetch(`${API_BASE_URL}/auth/login`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          credentials: 'include',
-          body: JSON.stringify({ username, password }),
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          if (data && data.success && data.token) {
-            activeAuthToken = data.token;
-            return {
-              token: data.token,
-              user: data.user,
-            };
-          }
-        }
-      }
-    } catch (err) {
-      // Backend server unavailable
-    }
-
     return null;
   },
 
@@ -377,10 +355,10 @@ export const api = {
         valid: true,
         user: {
           id: 1,
-          username: 'admin',
+          username: ADMIN_CREDENTIALS.username,
           fullName: 'Chief Academic Administrator',
           role: 'SuperAdmin',
-          email: 'admin@britishcenter.uk',
+          email: ADMIN_CREDENTIALS.username,
           createdAt: '2026-01-01T00:00:00Z',
           lastLoginAt: new Date().toISOString(),
         },
@@ -396,10 +374,10 @@ export const api = {
           valid: true,
           user: {
             id: 1,
-            username: 'admin',
+            username: ADMIN_CREDENTIALS.username,
             fullName: 'Chief Academic Administrator',
             role: 'SuperAdmin',
-            email: 'admin@britishcenter.uk',
+            email: ADMIN_CREDENTIALS.username,
             createdAt: '2026-01-01T00:00:00Z',
             lastLoginAt: new Date().toISOString(),
           },

@@ -207,7 +207,7 @@ export const HomepageCertificateShowcase: React.FC = () => {
             className="px-6 py-3.5 rounded-xs bg-[#142B49] hover:bg-[#1A375E] text-[#F7F8FA] border border-[#C9A347]/40 text-sm font-semibold transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4 text-[#DFC075]" />
-            <span>{lang === 'ar' ? 'التحقق بالباركود الموحد (BC-QT-0047)' : 'Verify Shared Barcode (BC-QT-0047)'}</span>
+            <span>{lang === 'ar' ? 'التحقق من الاعتماد' : 'Accreditation Verification'}</span>
           </button>
         </div>
       </div>

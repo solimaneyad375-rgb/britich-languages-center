@@ -7,6 +7,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Hero } from '../components/Hero';
+import { StudentAuthPanel } from '../components/StudentAuthPanel';
 import { ServicesHighlightStrip } from '../components/ServicesHighlightStrip';
 import { AboutSection } from '../components/AboutSection';
 import { ServicesSection } from '../components/ServicesSection';
@@ -28,6 +29,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate: propNavigate }) =>
 
   return (
     <div className="bg-white dark:bg-[#07182D] text-[#102F5C] dark:text-[#F8F9FC] transition-colors duration-200">
+      {/* 0. Public Student Registration & Sign-In Panel (Above Hero) */}
+      <section className="pt-20 sm:pt-24 pb-4 bg-[#07182D] border-b border-[#C5A04B]/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <StudentAuthPanel compact={true} defaultTab="register" redirectToVerify={true} />
+        </div>
+      </section>
+
       {/* 1. Full-Width Big Ben Hero Section */}
       <Hero navigate={navigate} />
 
@@ -69,8 +77,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate: propNavigate }) =>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-[#B8C5D6] max-w-xl mx-auto leading-relaxed font-normal">
             {lang === 'ar'
-              ? 'تتيح منظومة التحقق بالباركود الموحد فحص واعتماد دفعات المتدربين (حتى 30 متدرباً لكل رمز موحد مثل BC-QT-0047) والتحقق الفوري من صحة السجلات والبيانات الأكاديمية.'
-              : 'Our official shared barcode verification system enables employers and academic bodies to authenticate verified cohorts (up to 30 students per barcode like BC-QT-0047) in real time.'}
+              ? 'تتيح منظومة التحقق من الاعتماد للطلاب المسجلين التحقق من رمز الاعتماد الموحد وإصدار شهاداتهم المعتمدة فورياً.'
+              : 'Our official verification system allows registered students to validate their unified code and issue their accredited certificate immediately.'}
           </p>
 
           <div className="pt-2">
@@ -82,7 +90,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate: propNavigate }) =>
               className="px-7 py-3 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-sm font-bold transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer shadow-md"
             >
               <ShieldCheck className="w-4 h-4 text-[#08182E]" />
-              <span>{lang === 'ar' ? 'التحقق من كود الباركود الموحد (BC-QT-0047)' : 'Verify Shared Barcode (BC-QT-0047)'}</span>
+              <span>{lang === 'ar' ? 'الانتقال إلى بوابة التحقق' : 'Open Verification Portal'}</span>
               <ArrowIcon className="w-4 h-4 text-[#08182E]" />
             </button>
           </div>

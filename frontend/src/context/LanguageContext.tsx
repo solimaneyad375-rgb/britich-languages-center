@@ -53,7 +53,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Quick Verification Snippet
     quickVerifyTitle: 'التحقق الفوري بالباركود الموحد',
-    quickVerifyPlaceholder: 'أدخل كود الباركود الموحد (مثال: BC-QT-0047)...',
+    quickVerifyPlaceholder: 'أدخل رمز التحقق...',
     quickVerifyBtn: 'فحص الباركود',
     quickVerifyHelp: 'المنظومة المركزية للتحقق من دفعات المتدربين والشهادات الصادرة بالباركود الموحد حتى 30 متدرباً.',
 
@@ -215,7 +215,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Quick Verification Snippet
     quickVerifyTitle: 'Shared Barcode Cohort Verification',
-    quickVerifyPlaceholder: 'Enter Shared Barcode (e.g. BC-QT-0047)...',
+    quickVerifyPlaceholder: 'Enter verification code...',
     quickVerifyBtn: 'Verify Barcode',
     quickVerifyHelp: 'Official system for verifying accredited student cohorts of up to 30 candidates per shared barcode.',
 

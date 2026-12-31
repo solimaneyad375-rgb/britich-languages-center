@@ -108,12 +108,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
   const [isAddBarcodeOpen, setIsAddBarcodeOpen] = useState(false);
   const [editingBarcode, setEditingBarcode] = useState<SharedBarcodeGroup | null>(null);
   const [newBarcode, setNewBarcode] = useState({
-    barcode: 'BC-QT-0048',
-    batchNumber: 'BATCH-2026-UK48',
-    titleAr: 'الدبلوم المهني المتقدم في القيادة المؤسسية واللغة الإنجليزية للأعمال',
-    titleEn: 'Executive Diploma in Institutional Leadership & Business English',
+    barcode: '',
+    batchNumber: `BATCH-${new Date().getFullYear()}`,
+    titleAr: 'تعليم اللغات والتدريب المهني المفتوح بمجالات اللغة',
+    titleEn: 'Language Education and Open Vocational Training in Language Fields',
     maxCapacity: 30,
-    enrolledCount: 30,
+    enrolledCount: 0,
     issuingOrganizationAr: 'المركز البريطاني لتعليم اللغات',
     issuingOrganizationEn: 'British Center for Languages',
     accreditingEntityAr: 'التعليم والتدريب الدولي بالمملكة المتحدة',
@@ -312,6 +312,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
       setSelectedCohort(editingBarcode);
     } catch (err) {
       console.error(err);
+    }
+  };
+
+  const handleToggleBarcodeStatus = async (cohort: SharedBarcodeGroup) => {
+    const nextStatus = cohort.status === 'Valid' ? 'Revoked' : 'Valid';
+    await api.updateSharedBarcode(cohort.id, { status: nextStatus });
+    await loadAllData();
+    if (selectedCohort?.id === cohort.id) {
+      setSelectedCohort({ ...cohort, status: nextStatus });
     }
   };
 
@@ -961,8 +970,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
                 </h1>
                 <p className="text-xs text-[#B8C5D6] max-w-2xl mt-1">
                   {lang === 'ar'
-                    ? 'المنظومة المركزية لإدارة دفعات الطلاب المعتمدة برمز الباركود الموحد (BC-QT-0047 حتى 30 متدرباً) والأرشيف التاريخي للشهادات'
-                    : 'Central system managing accredited student cohorts under unified shared barcode (BC-QT-0047 up to 30 students) and historical certificates registry'}
+                    ? 'المنظومة المركزية لإدارة أكواد التحقق الموحدة، تعديل الكود النشط، تفعيل أو تعطيل الأكواد، والأرشيف التاريخي للشهادات'
+                    : 'Central system managing unified verification codes, editing active codes, activating/deactivating codes, and the historical certificates archive'}
                 </p>
               </div>
 
@@ -975,7 +984,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
                   <span>{lang === 'ar' ? 'إضافة باركود جديد' : 'Add New Barcode'}</span>
                 </button>
                 <button
-                  onClick={() => navigate(`/verify?code=${selectedCohort?.barcode || 'BC-QT-0047'}`)}
+                  onClick={() => navigate('/verify')}
                   className="px-4 py-2.5 rounded-xs bg-[#08182E] text-[#DFC075] border border-[rgba(197,160,75,0.4)] hover:bg-[#1A375E] text-xs font-bold flex items-center gap-2 shadow-md cursor-pointer transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-[#DFC075]" />
@@ -1062,7 +1071,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
                             </span>
                           </td>
                           <td className="py-3 px-4 text-center">
-                            <div className="flex items-center justify-center gap-1.5">
+                            <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                              {/* Activate / Deactivate Toggle */}
+                              <button
+                                onClick={() => handleToggleBarcodeStatus(cohort)}
+                                className={`px-2.5 py-1 rounded-xs font-bold text-[10px] transition-colors cursor-pointer border ${
+                                  cohort.status === 'Valid'
+                                    ? 'bg-rose-950/60 text-rose-300 border-rose-500/40 hover:bg-rose-900'
+                                    : 'bg-emerald-950/60 text-emerald-300 border-emerald-500/40 hover:bg-emerald-900'
+                                }`}
+                                title={cohort.status === 'Valid' ? (lang === 'ar' ? 'تعطيل الكود' : 'Deactivate Code') : (lang === 'ar' ? 'تفعيل الكود' : 'Activate Code')}
+                              >
+                                {cohort.status === 'Valid'
+                                  ? lang === 'ar'
+                                    ? 'تعطيل'
+                                    : 'Deactivate'
+                                  : lang === 'ar'
+                                  ? 'تفعيل'
+                                  : 'Activate'}
+                              </button>
+
                               {/* Preview / Select */}
                               <button
                                 onClick={() => setSelectedCohort(cohort)}
@@ -1070,15 +1098,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate: propNa
                                 title="معاينة بطاقة الباركود"
                               >
                                 {lang === 'ar' ? 'معاينة' : 'Preview'}
-                              </button>
-
-                              {/* Open in Public Verify */}
-                              <button
-                                onClick={() => navigate(`/verify?code=${cohort.barcode}`)}
-                                className="px-2.5 py-1 rounded-xs bg-[#102F5C] text-white hover:bg-[#1A3F7A] font-bold text-[10px] transition-colors cursor-pointer"
-                                title="فحص بالبوابة العامة"
-                              >
-                                {lang === 'ar' ? 'فحص بالبوابة' : 'Verify'}
                               </button>
 
                               {/* Edit Barcode */}

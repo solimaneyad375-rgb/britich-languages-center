@@ -85,7 +85,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate: propNavigate }) 
                   : 'British Center for Languages operates on a clear strategic vision dedicated to bridging the divide between theoretical instruction and professional industry standards, delivering specialized diplomas rooted in established academic rigor.'}
               </p>
 
-              <div className="pt-2 border-t border-gray-200 dark:border-white/10 grid grid-cols-2 gap-4 text-start font-mono text-xs">
+              <div className="pt-2 border-t border-gray-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-start font-mono text-xs">
+                <div className="p-3 bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] rounded-xs">
+                  <span className="text-[#C5A04B] dark:text-[#DFC075] font-bold block text-xs uppercase">
+                    {lang === 'ar' ? 'مديرة المركز' : 'Center Director'}
+                  </span>
+                  <span className="text-[#102F5C] dark:text-white font-serif font-bold text-sm block mt-1">
+                    {lang === 'ar' ? 'صفاء مسعود' : 'Safaa Masoud Mohamed Mahmoud'}
+                  </span>
+                </div>
                 <div className="p-3 bg-[#F7F8FA] dark:bg-[#152B49] border border-gray-200 dark:border-[rgba(197,160,75,0.22)] rounded-xs">
                   <span className="text-[#C5A04B] dark:text-[#DFC075] font-bold block text-sm">UK COOPERATION</span>
                   <span className="text-slate-600 dark:text-slate-300 text-[11px] block mt-1">Companies House: 16605467</span>

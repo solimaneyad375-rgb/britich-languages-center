@@ -121,35 +121,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#C5A04B] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#102F5C] dark:text-white font-semibold">
-                      {lang === 'ar' ? 'الهاتف المباشر:' : 'Direct Phone:'}
-                    </strong>
-                    <a href="tel:+201509949401" dir="ltr" className="text-[#102F5C] dark:text-[#DFC075] font-bold hover:underline transition-colors block">
-                      +20 15 09949401
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-[#102F5C] dark:text-white font-semibold">
-                      {lang === 'ar' ? 'خدمة واتساب الرسمية:' : 'Official WhatsApp:'}
-                    </strong>
-                    <a
-                      href="https://wa.me/201509949401"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline transition-colors block"
-                    >
-                      {lang === 'ar' ? 'محادثة عبر واتساب (+20 15 09949401)' : 'Chat on WhatsApp (+20 15 09949401)'}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-[#102F5C] dark:text-white font-semibold">
@@ -157,6 +128,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ navigate: propNavigate
                     </strong>
                     <span dir="ltr" className="text-slate-600 dark:text-[#B8C5D6]">+44 20 7946 0912</span>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-gray-200 dark:border-[rgba(197,160,75,0.2)]">
+                  <span className="text-[11px] font-mono font-bold text-[#C5A04B] uppercase block mb-0.5">
+                    {lang === 'ar' ? 'مديرة المركز' : 'Center Director'}
+                  </span>
+                  <span className="text-sm font-bold text-[#102F5C] dark:text-white font-serif block">
+                    {lang === 'ar' ? 'صفاء مسعود' : 'Safaa Masoud Mohamed Mahmoud'}
+                  </span>
                 </div>
               </div>
 

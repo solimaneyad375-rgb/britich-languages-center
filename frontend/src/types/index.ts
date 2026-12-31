@@ -21,6 +21,8 @@ export interface Student {
   studentIdNumber: string;
   fullNameEn: string;
   fullNameAr: string;
+  username?: string;
+  password?: string;
   email?: string;
   phone?: string;
   nationalId?: string;
@@ -28,11 +30,21 @@ export interface Student {
   programAr: string;
   academyEn: string;
   academyAr: string;
-  status: 'Active' | 'Inactive' | 'Graduated' | 'Suspended';
+  status: 'Active' | 'active' | 'Inactive' | 'Graduated' | 'Suspended';
   photoUrl?: string;
   registrationDate: string;
   certificateCount?: number;
   createdAt: string;
+}
+
+export interface StudentSession {
+  id: number;
+  studentIdNumber: string;
+  fullName: string;
+  username: string;
+  phone: string;
+  status: string;
+  loggedInAt: string;
 }
 
 export interface Certificate {
@@ -43,9 +55,13 @@ export interface Certificate {
   studentNameEn: string;
   studentNameAr: string;
   studentIdNumber: string;
+  holder?: string;
+  code?: string;
+  program?: string;
   courseNameEn: string;
   courseNameAr: string;
   issueDate: string;
+  issuedAt?: string;
   expiryDate?: string;
   issuingOrganizationEn: string;
   issuingOrganizationAr: string;

@@ -31,57 +31,26 @@ const STORAGE_KEYS = {
   VERIFICATION_COUNT: 'bcl_verification_count_data',
 };
 
-// Seed Cohort: BC-QT-0047 (Authorized for up to 30 students)
+// Seed Cohort: BC-2026-004587 (Active unified verification code)
 export const DEFAULT_SHARED_BARCODE_COHORTS: SharedBarcodeGroup[] = [
   {
     id: 1,
-    barcode: 'BC-QT-0047',
-    batchNumber: 'BC-COHORT-2026-47',
-    titleEn: 'Advanced Institutional Leadership & Professional English Masterclass',
-    titleAr: 'الدبلوم المهني المتقدم في القيادة المؤسسية واللغة الإنجليزية للأعمال',
+    barcode: 'BC-2026-004587',
+    batchNumber: 'BC-COHORT-2026-01',
+    titleEn: 'Language Education and Open Vocational Training in Language Fields',
+    titleAr: 'تعليم اللغات والتدريب المهني المفتوح بمجالات اللغة',
     maxCapacity: 30,
     enrolledCount: 30,
     issuingOrganizationEn: 'British Center for Languages',
     issuingOrganizationAr: 'المركز البريطاني لتعليم اللغات',
     accreditingEntityEn: 'UK International Education & Training',
     accreditingEntityAr: 'التعليم والتدريب الدولي بالمملكة المتحدة',
-    issueDate: '2026-06-20',
-    expiryDate: '2028-06-20',
+    issueDate: '2026-11-01',
+    expiryDate: '2027-11-01',
     status: 'Valid',
-    notes: 'Official Accredited Cohort — Authorized for up to 30 certified candidates / دفعة تدريبية معتمدة رسمياً بسعة تصل إلى 30 متدرباً',
-    createdAt: '2026-06-20T10:00:00Z',
-    students: [
-      { id: 1, studentIdNumber: 'BCL-STU-4701', nameEn: 'Alexander James Sterling', nameAr: 'ألكسندر جيمس ستيرلنج', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 2, studentIdNumber: 'BCL-STU-4702', nameEn: 'Fatima Al-Zahra Mansour', nameAr: 'فاطمة الزهراء منصور', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 3, studentIdNumber: 'BCL-STU-4703', nameEn: 'Omar Khaled Al-Nuaimi', nameAr: 'عمر خالد النعيمي', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 4, studentIdNumber: 'BCL-STU-4704', nameEn: 'Sarah Elizabeth Jenkins', nameAr: 'سارة إليزابيث جنكينز', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 5, studentIdNumber: 'BCL-STU-4705', nameEn: 'Mohamed Ahmed El-Shennawy', nameAr: 'محمد أحمد الشناوي', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 6, studentIdNumber: 'BCL-STU-4706', nameEn: 'Nouran Hesham El-Banna', nameAr: 'نوران هشام البنا', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 7, studentIdNumber: 'BCL-STU-4707', nameEn: 'Youssef Karim Al-Husseini', nameAr: 'يوسف كريم الحسيني', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 8, studentIdNumber: 'BCL-STU-4708', nameEn: 'Mariam Adel Soliman', nameAr: 'مريم عادل سليمان', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 9, studentIdNumber: 'BCL-STU-4709', nameEn: 'Kareem Mostafa Barakat', nameAr: 'كريم مصطفى بركات', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 10, studentIdNumber: 'BCL-STU-4710', nameEn: 'Hoda Tarek Radwan', nameAr: 'هدى طارق رضوان', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 11, studentIdNumber: 'BCL-STU-4711', nameEn: 'Ziad Mahmoud Abdel-Aziz', nameAr: 'زياد محمود عبدالعزيز', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 12, studentIdNumber: 'BCL-STU-4712', nameEn: 'Salma Ibrahim Fawzy', nameAr: 'سلمى إبراهيم فوزي', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 13, studentIdNumber: 'BCL-STU-4713', nameEn: 'Amr Khaled El-Gohary', nameAr: 'عمرو خالد الجوهري', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 14, studentIdNumber: 'BCL-STU-4714', nameEn: 'Dina Samir Mansour', nameAr: 'دينا سمير منصور', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 15, studentIdNumber: 'BCL-STU-4715', nameEn: 'Hamza Nabil Al-Sayed', nameAr: 'حمزة نبيل السيد', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 16, studentIdNumber: 'BCL-STU-4716', nameEn: 'Reem Ashraf Tawfiq', nameAr: 'ريم أشرف توفيق', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 17, studentIdNumber: 'BCL-STU-4717', nameEn: 'Mahmoud Saeed Othman', nameAr: 'محمود سعيد عثمان', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 18, studentIdNumber: 'BCL-STU-4718', nameEn: 'Yasmin Sherif El-Kady', nameAr: 'ياسمين شريف القاضي', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 19, studentIdNumber: 'BCL-STU-4719', nameEn: 'Ramy Ahmed Mokhtar', nameAr: 'رامي أحمد مختار', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 20, studentIdNumber: 'BCL-STU-4720', nameEn: 'Laila Bassem Zahran', nameAr: 'ليلى باسم زهران', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 21, studentIdNumber: 'BCL-STU-4721', nameEn: 'Tamer Adel Al-Sharif', nameAr: 'تامر عادل الشريف', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 22, studentIdNumber: 'BCL-STU-4722', nameEn: 'Menna Essam Ghoneim', nameAr: 'منة عصام غنيم', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 23, studentIdNumber: 'BCL-STU-4723', nameEn: 'Sherif Wael El-Attar', nameAr: 'شريف وائل العطار', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 24, studentIdNumber: 'BCL-STU-4724', nameEn: 'Aya Mamdouh Fayed', nameAr: 'آية ممدوح فايد', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 25, studentIdNumber: 'BCL-STU-4725', nameEn: 'Hossam Magdy Bayoumi', nameAr: 'حسام مجدي بيومي', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 26, studentIdNumber: 'BCL-STU-4726', nameEn: 'Farah Tarek Al-Minshawi', nameAr: 'فرح طارق المنشاوي', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-      { id: 27, studentIdNumber: 'BCL-STU-4727', nameEn: 'Marwan Hassan Allam', nameAr: 'مروان حسن علام', gradeEn: 'Excellent', gradeAr: 'ممتاز', status: 'Verified' },
-      { id: 28, studentIdNumber: 'BCL-STU-4728', nameEn: 'Nada Hatem Kamel', nameAr: 'ندى حاتم كامل', gradeEn: 'Distinction', gradeAr: 'امتياز', status: 'Verified' },
-      { id: 29, studentIdNumber: 'BCL-STU-4729', nameEn: 'Mostafa Hany El-Gazzar', nameAr: 'مصطفى هاني الجزار', gradeEn: 'Very Good', gradeAr: 'جيد جداً', status: 'Verified' },
-      { id: 30, studentIdNumber: 'BCL-STU-4730', nameEn: 'Shahd Alaa El-Din', nameAr: 'شهد علاء الدين', gradeEn: 'Distinction', gradeAr: 'امتياز مع مرتبة الشرف', status: 'Verified' },
-    ],
+    notes: 'Accredited Training Center - Level A | Official Unified Verification Code',
+    createdAt: '2026-11-01T10:00:00Z',
+    students: [],
   },
 ];
 
@@ -99,7 +68,7 @@ const DEFAULT_SETTINGS: WebsiteSettings = {
     'مؤسسة تعليمية وتدريبية متخصصة في بناء الكوادر البشرية، والتأهيل والتطوير المؤسسي، ودعم المراكز والمؤسسات التعليمية والتدريبية.',
   sloganEn: 'Excellence in Education, Building Future Leaders.',
   sloganAr: 'نحو تعليم مؤسسي... وتأهيل بمعايير احترافية... وآفاق دولية.',
-  contactPhone: '+20 15 09949401',
+  contactPhone: '',
   contactEmail: 'info@britishcenter.uk',
   contactAddressEn: '27 Old Gloucester Street, London, WC1N 3AX, United Kingdom',
   contactAddressAr: '27 شارع أولد جلوستر، لندن، WC1N 3AX، المملكة المتحدة',
@@ -958,6 +927,216 @@ class StorageService {
       barcode: `*${s.studentIdNumber}*`,
       qrCodeUrl: getVerifyUrl(s.studentIdNumber),
     }));
+  }
+
+  // --- Public Student Registration & Sign-In ---
+  public registerStudent(input: {
+    fullName: string;
+    username: string;
+    phone: string;
+    password: string;
+  }): { success: true; student: Student } | { success: false; errorAr: string; errorEn: string } {
+    this.initStorage();
+    const students = this.getStudents();
+    const fullName = input.fullName.trim();
+    const username = input.username.trim().toLowerCase();
+    const phone = input.phone.trim();
+    const password = input.password;
+
+    if (students.some((s) => (s.username || '').toLowerCase().trim() === username)) {
+      return {
+        success: false,
+        errorAr: 'اسم المستخدم مسجل بالفعل. يرجى اختيار اسم مستخدم آخر.',
+        errorEn: 'This username is already registered. Please choose another username.',
+      };
+    }
+
+    const normPhone = phone.replace(/\s+/g, '');
+    if (students.some((s) => (s.phone || '').replace(/\s+/g, '').trim() === normPhone)) {
+      return {
+        success: false,
+        errorAr: 'رقم التليفون مسجل بالفعل. يرجى استخدام رقم آخر أو تسجيل الدخول.',
+        errorEn: 'This phone number is already registered. Please use another number or sign in.',
+      };
+    }
+
+    const newId = students.length > 0 ? Math.max(...students.map((s) => s.id)) + 1 : 1;
+    const nowIso = new Date().toISOString();
+    const newStudent: Student = {
+      id: newId,
+      studentIdNumber: `BCL-STU-2026-${String(newId).padStart(3, '0')}`,
+      fullNameEn: fullName,
+      fullNameAr: fullName,
+      username,
+      password,
+      phone,
+      programEn: 'Language Education and Open Vocational Training in Language Fields',
+      programAr: 'تعليم اللغات والتدريب المهني المفتوح بمجالات اللغة',
+      academyEn: 'British Center for Languages',
+      academyAr: 'المركز البريطاني لتعليم اللغات',
+      status: 'active',
+      registrationDate: nowIso.split('T')[0],
+      createdAt: nowIso,
+    };
+
+    students.unshift(newStudent);
+    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
+
+    this.logActivity(
+      'Student Registered',
+      'تسجيل طالب جديد',
+      `Public registration for ${fullName} (${username})`,
+      'student'
+    );
+
+    this.notifyChange();
+    return { success: true, student: newStudent };
+  }
+
+  public authenticateStudent(
+    identifier: string,
+    password: string
+  ): { success: true; student: Student } | { success: false; errorAr: string; errorEn: string } {
+    this.initStorage();
+    const students = this.getStudents();
+    const q = identifier.trim().toLowerCase();
+    const qPhone = identifier.trim().replace(/\s+/g, '');
+
+    const student = students.find(
+      (s) =>
+        ((s.username && s.username.toLowerCase().trim() === q) ||
+          (s.phone && s.phone.replace(/\s+/g, '').trim() === qPhone)) &&
+        s.password === password
+    );
+
+    if (!student) {
+      return {
+        success: false,
+        errorAr: 'بيانات الدخول غير صحيحة. يرجى التحقق من اسم المستخدم/رقم التليفون وكلمة المرور.',
+        errorEn: 'Invalid credentials. Please check your username/phone and password.',
+      };
+    }
+
+    if (student.status === 'Suspended' || student.status === 'Inactive') {
+      return {
+        success: false,
+        errorAr: 'هذا الحساب غير نشط حالياً. يرجى التواصل مع إدارة المركز.',
+        errorEn: 'This account is currently inactive. Please contact the center administration.',
+      };
+    }
+
+    return { success: true, student };
+  }
+
+  // --- Find active shared barcode matching code ---
+  public findActiveSharedBarcode(code: string): SharedBarcodeGroup | null {
+    const normalized = code.trim().toLowerCase();
+    if (!normalized) return null;
+    const list = this.getSharedBarcodes();
+    return (
+      list.find(
+        (g) => g.status === 'Valid' && g.barcode.trim().toLowerCase() === normalized
+      ) || null
+    );
+  }
+
+  // --- Get existing certificate for student ---
+  public getCertificateForStudent(studentId: number, studentIdNumber?: string): Certificate | null {
+    const certs = this.getCertificates();
+    return (
+      certs.find(
+        (c) =>
+          c.studentId === studentId ||
+          (studentIdNumber && c.studentIdNumber === studentIdNumber)
+      ) || null
+    );
+  }
+
+  // --- Issue certificate for signed-in student on valid active code (one per student) ---
+  public issueCertificateForStudent(
+    student: { id: number; studentIdNumber: string; fullName: string },
+    code: string
+  ):
+    | { success: true; certificate: Certificate; alreadyIssued: boolean }
+    | { success: false; errorAr: string; errorEn: string } {
+    this.initStorage();
+
+    // Always validate against active records in bcl_shared_barcodes_data
+    const activeCohort = this.findActiveSharedBarcode(code);
+    if (!activeCohort) {
+      this.logActivity(
+        'Invalid Verification Attempt',
+        'محاولة تحقق برمز غير صالح',
+        `Rejected code attempt by ${student.fullName}`,
+        'verification'
+      );
+      return {
+        success: false,
+        errorAr: 'رمز التحقق غير صحيح أو غير معتمد. يرجى مراجعة الرمز والمحاولة مرة أخرى.',
+        errorEn: 'The verification code is invalid or unaccredited. Please check the code and try again.',
+      };
+    }
+
+    // One certificate per student: return existing if already issued
+    const existing = this.getCertificateForStudent(student.id, student.studentIdNumber);
+    if (existing) {
+      return {
+        success: true,
+        certificate: existing,
+        alreadyIssued: true,
+      };
+    }
+
+    const certs = this.getCertificates();
+    const newId = certs.length > 0 ? Math.max(...certs.map((c) => c.id)) + 1 : 1;
+    const uniqueToken = Array.from({ length: 32 }, () =>
+      Math.floor(Math.random() * 16).toString(16)
+    ).join('');
+    const nowIso = new Date().toISOString();
+
+    const newCert: Certificate = {
+      id: newId,
+      certificateNumber: activeCohort.barcode,
+      code: activeCohort.barcode,
+      uniqueToken,
+      studentId: student.id,
+      studentIdNumber: student.studentIdNumber,
+      holder: student.fullName,
+      studentNameEn: student.fullName,
+      studentNameAr: student.fullName,
+      program: activeCohort.titleEn,
+      courseNameEn: activeCohort.titleEn,
+      courseNameAr: activeCohort.titleAr,
+      issueDate: nowIso.split('T')[0],
+      issuedAt: nowIso,
+      expiryDate: activeCohort.expiryDate,
+      issuingOrganizationEn: activeCohort.issuingOrganizationEn || 'British Center for Languages',
+      issuingOrganizationAr: activeCohort.issuingOrganizationAr || 'المركز البريطاني لتعليم اللغات',
+      accreditingEntityEn: activeCohort.accreditingEntityEn || 'UK International Education & Training',
+      accreditingEntityAr: activeCohort.accreditingEntityAr || 'التعليم والتدريب الدولي بالمملكة المتحدة',
+      status: 'Valid',
+      createdAt: nowIso,
+    };
+
+    certs.unshift(newCert);
+    localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(certs));
+
+    const currentCount = parseInt(localStorage.getItem(STORAGE_KEYS.VERIFICATION_COUNT) || '184', 10);
+    localStorage.setItem(STORAGE_KEYS.VERIFICATION_COUNT, (currentCount + 1).toString());
+
+    this.logActivity(
+      'Certificate Issued via Code',
+      'إصدار شهادة برمز التحقق الموحد',
+      `Issued certificate (${activeCohort.barcode}) for ${student.fullName}`,
+      'certificate'
+    );
+
+    this.notifyChange();
+    return {
+      success: true,
+      certificate: newCert,
+      alreadyIssued: false,
+    };
   }
 }
 

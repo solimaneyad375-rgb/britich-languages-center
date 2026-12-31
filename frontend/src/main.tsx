@@ -10,15 +10,18 @@ import { App } from './App';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
+import { StudentAuthProvider } from './context/StudentAuthContext';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ThemeProvider>
       <AuthProvider>
-        <LanguageProvider>
-          <App />
-        </LanguageProvider>
+        <StudentAuthProvider>
+          <LanguageProvider>
+            <App />
+          </LanguageProvider>
+        </StudentAuthProvider>
       </AuthProvider>
     </ThemeProvider>
   </React.StrictMode>

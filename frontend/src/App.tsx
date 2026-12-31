@@ -16,6 +16,8 @@ import { ServicesPage } from './pages/ServicesPage';
 import { UkCooperationPage } from './pages/UkCooperationPage';
 import { PartnersPage } from './pages/PartnersPage';
 import { CertificatesPage } from './pages/CertificatesPage';
+import { AccreditationPage } from './pages/AccreditationPage';
+import { RegisterPage } from './pages/RegisterPage';
 import { VerifyPage } from './pages/VerifyPage';
 import { ContactPage } from './pages/ContactPage';
 import { LoginPage } from './pages/LoginPage';
@@ -94,6 +96,8 @@ const AppLayout: React.FC = () => {
 
           {/* PAGE 5 — ACCREDITED CERTIFICATES */}
           <Route path="/certificates" element={<CertificatesPage />} />
+          <Route path="/accreditation" element={<AccreditationPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route path="/id-card" element={<Navigate to="/certificates" replace />} />
           <Route path="/id-cards" element={<Navigate to="/certificates" replace />} />
 

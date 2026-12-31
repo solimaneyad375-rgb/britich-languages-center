@@ -140,16 +140,15 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ navigate: propNaviga
               </div>
 
               <div className="pt-2">
-                <a
-                  href="https://wa.me/201509949401"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
                   className="px-6 py-3 bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold rounded-xs inline-flex items-center gap-2 transition-colors cursor-pointer shadow-md font-mono"
                 >
                   <Handshake className="w-4 h-4 text-[#08182E]" />
                   <span>{lang === 'ar' ? 'طلب توقيع بروتوكول تعاون' : 'Inquire for Partnership MoU'}</span>
                   <ArrowIcon className="w-3.5 h-3.5 text-[#08182E]" />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -218,22 +217,15 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ navigate: propNaviga
             </div>
 
             <div className="pt-2 flex flex-wrap justify-center gap-4">
-              <a
-                href="https://wa.me/201509949401"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => navigate('/contact')}
                 className="px-6 py-3 bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold rounded-xs inline-flex items-center gap-2 transition-colors cursor-pointer shadow-md font-mono"
               >
-                <MessageCircle className="w-4 h-4 text-[#08182E]" />
-                <span>{lang === 'ar' ? 'تواصل عبر واتساب (+20 15 09949401)' : 'WhatsApp Consultation'}</span>
-              </a>
-              <a
-                href="tel:+201509949401"
-                className="px-6 py-3 bg-transparent hover:bg-white/10 text-white border border-[#C5A04B]/60 text-xs font-bold rounded-xs inline-flex items-center gap-2 transition-colors cursor-pointer font-mono"
-              >
-                <PhoneCall className="w-4 h-4 text-[#DFC075]" />
-                <span>+20 15 09949401</span>
-              </a>
+                <Handshake className="w-4 h-4 text-[#08182E]" />
+                <span>{lang === 'ar' ? 'تواصل معنا للشراكة' : 'Contact Us for Partnership'}</span>
+                <ArrowIcon className="w-3.5 h-3.5 text-[#08182E]" />
+              </button>
             </div>
           </div>
         </div>
