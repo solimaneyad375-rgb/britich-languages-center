@@ -209,11 +209,11 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
           </div>
 
           {/* MAIN WHITE BODY */}
-          <div className="relative z-10 flex-1 flex flex-col items-center justify-between px-16 pt-11 pb-4 text-center">
+          <div className="relative z-10 flex-1 flex flex-col items-center justify-between px-16 pt-12 pb-3 text-center">
             {/* Row 1: Left & Right Emblems + Main Title */}
             <div className="w-full flex items-center justify-between gap-4">
               {/* Left Circular Union Jack Style Emblem */}
-              <div className="w-[104px] h-[104px] rounded-full border-[3px] border-[#0A192F] shadow-md overflow-hidden shrink-0 flex items-center justify-center bg-white relative">
+              <div className="w-[100px] h-[100px] rounded-full border-[3px] border-[#0A192F] shadow-md overflow-hidden shrink-0 flex items-center justify-center bg-white relative">
                 <svg viewBox="0 0 100 100" className="w-full h-full">
                   <rect width="100" height="100" fill="#012169" />
                   <path d="M0,0 L100,100 M100,0 L0,100" stroke="#FFFFFF" strokeWidth="18" />
@@ -230,10 +230,10 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
                 </div>
               </div>
 
-              {/* Center Title Block */}
-              <div className="flex-1 flex flex-col items-center justify-center space-y-1">
+              {/* Center Title Block (generous line-height & top padding to prevent clipping) */}
+              <div className="flex-1 flex flex-col items-center justify-center pt-2 pb-1 space-y-1.5 overflow-visible">
                 <h1
-                  className="text-[40px] leading-[1.08] font-bold text-[#0A1E36] tracking-wide"
+                  className="text-[38px] leading-[1.48] pt-1 pb-0.5 font-bold text-[#0A1E36] tracking-wide overflow-visible"
                   style={{
                     fontFamily:
                       lang === 'ar'
@@ -244,12 +244,12 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
                   {lang === 'ar' ? 'شهادة إتمام واعتماد' : 'Certificate of Accreditation'}
                 </h1>
                 <div
-                  className="text-[30px] leading-none font-bold uppercase tracking-[0.14em] text-[#0A1E36]"
+                  className="text-[28px] leading-[1.2] font-bold uppercase tracking-[0.14em] text-[#0A1E36]"
                   style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
                 >
                   CERTIFICATE
                 </div>
-                <div className="w-64 flex items-center gap-2 pt-1">
+                <div className="w-64 flex items-center gap-2 pt-0.5">
                   <div className="h-[1px] flex-1 bg-[#C5A04B]" />
                   <span className="text-[#C5A04B] text-xs">✦</span>
                   <div className="h-[1px] flex-1 bg-[#C5A04B]" />
@@ -368,10 +368,11 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
 
           {/* BOTTOM DARK NAVY/BLACK FOOTER BAR */}
           <div className="relative z-10 w-full bg-[#090D16] text-white border-t-[6px] border-[#9CA3AF] px-12 py-4 flex flex-col justify-between gap-2.5">
-            {/* Signatures Row */}
+            {/* Signatures Row (Once on Left, Once on Right — No Triplication) */}
             <div className="w-full flex items-end justify-between text-center" dir="ltr">
               {/* Left Signature */}
-              <div className="w-[240px]">
+              <div className="w-[260px]">
+                <div className="w-44 h-[1px] bg-[#D4AF37]/60 mx-auto mb-1.5" />
                 <div
                   className="text-[20px] text-[#E6C875] italic leading-tight"
                   style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
@@ -383,22 +384,16 @@ export const AcademicCertificateDocument = forwardRef<HTMLDivElement, AcademicCe
                 </div>
               </div>
 
-              {/* Center Certified By */}
-              <div className="w-[240px]">
-                <div className="text-[11px] text-[#E6C875] font-semibold">Certified by:</div>
-                <div
-                  className="text-[14px] text-white italic leading-tight"
-                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-                >
-                  Head of Quality Assurance
-                </div>
-                <div className="text-[9px] text-slate-300 font-medium">
-                  UK Board for Vocational Studies
+              {/* Center Spacer / Certified Mark */}
+              <div className="w-[200px] flex flex-col items-center justify-end pb-1">
+                <div className="text-[11px] text-[#E6C875] font-semibold tracking-wider uppercase font-mono">
+                  Certified &amp; Verified
                 </div>
               </div>
 
               {/* Right Signature */}
-              <div className="w-[240px]">
+              <div className="w-[260px]">
+                <div className="w-44 h-[1px] bg-[#D4AF37]/60 mx-auto mb-1.5" />
                 <div
                   className="text-[20px] text-[#E6C875] italic leading-tight"
                   style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}

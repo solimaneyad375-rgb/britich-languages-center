@@ -8,6 +8,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
+import fs from 'fs';
+
+// Emit 404.html as a copy of index.html for GitHub Pages SPA deep-link fallback
+const spaFallbackPlugin = () => ({
+  name: 'gh-pages-spa-fallback',
+  closeBundle() {
+    const distDir = path.resolve(import.meta.dirname, 'dist');
+    const indexHtml = path.join(distDir, 'index.html');
+    const notFoundHtml = path.join(distDir, '404.html');
+    if (fs.existsSync(indexHtml)) {
+      fs.copyFileSync(indexHtml, notFoundHtml);
+    }
+  },
+});
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,6 +29,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    spaFallbackPlugin(),
   ],
   resolve: {
     alias: {

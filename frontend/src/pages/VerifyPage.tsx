@@ -5,7 +5,8 @@
  * © 2026 All Rights Reserved.
  */
 import React, { useState, useRef, useEffect } from 'react';
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
+import { jsPDF } from 'jspdf';
 import { useLanguage } from '../context/LanguageContext';
 import { useStudentAuth } from '../context/StudentAuthContext';
 import { storage } from '../services/storage';
@@ -22,6 +23,11 @@ import {
   ShieldCheck,
   UserCheck,
   LogIn,
+  Maximize2,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  X,
 } from 'lucide-react';
 
 interface VerifyPageProps {
@@ -62,11 +68,16 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [downloadingPng, setDownloadingPng] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [issuedCert, setIssuedCert] = useState<Certificate | null>(null);
   const [alreadyIssuedNotice, setAlreadyIssuedNotice] = useState(false);
 
-  // If signed-in student already has a certificate, restore it on mount/switch
+  // Full-screen zoom modal state
+  const [fullViewOpen, setFullViewOpen] = useState(false);
+  const [zoom, setZoom] = useState(1);
+
+  // Restore existing certificate for signed-in student
   useEffect(() => {
     if (isStudentSignedIn && student) {
       const existing = storage.getCertificateForStudent(student.id, student.studentIdNumber);
@@ -81,6 +92,21 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     }
   }, [isStudentSignedIn, student?.id]);
 
+  // Escape closes full-view modal
+  useEffect(() => {
+    if (!fullViewOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullViewOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [fullViewOpen]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isStudentSignedIn || !student) return;
@@ -92,7 +118,6 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     setErrorMsg(null);
     setAlreadyIssuedNotice(false);
 
-    // Small UX delay
     await new Promise((resolve) => setTimeout(resolve, 250));
 
     const res = storage.issueCertificateForStudent(
@@ -115,41 +140,72 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
     setLoading(false);
   };
 
-  const handleDownloadPdf = () => {
-    window.print();
+  // Capture crisp PNG using html-to-image (supports modern oklch/oklab CSS colors natively)
+  const captureCertificatePng = async (): Promise<string> => {
+    if (!certificateRef.current) {
+      throw new Error('Certificate element not ready');
+    }
+    return await toPng(certificateRef.current, {
+      cacheBust: true,
+      pixelRatio: 2,
+      width: 1120,
+      height: 792,
+      backgroundColor: '#FFFFFF',
+      style: {
+        transform: 'none',
+        transformOrigin: 'top left',
+        margin: '0',
+      },
+    });
   };
 
   const handleDownloadPng = async () => {
-    if (!certificateRef.current || !issuedCert) return;
+    if (!issuedCert) return;
     setDownloadingPng(true);
+    setErrorMsg(null);
     try {
-      const node = certificateRef.current;
-      const canvas = await html2canvas(node, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#FFFFFF',
-        width: 1120,
-        height: 792,
-        windowWidth: 1120,
-        windowHeight: 792,
-        onclone: (clonedDoc) => {
-          const el = clonedDoc.querySelector<HTMLElement>('[data-certificate-node="true"]');
-          if (el) {
-            el.style.transform = 'none';
-            el.style.width = '1120px';
-            el.style.height = '792px';
-          }
-        },
-      });
-      const dataUrl = canvas.toDataURL('image/png');
+      const dataUrl = await captureCertificatePng();
       const link = document.createElement('a');
       link.download = `BCL-Certificate-${issuedCert.code || issuedCert.certificateNumber}.png`;
       link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
     } catch (err) {
       console.error('PNG export failed:', err);
+      setErrorMsg(
+        lang === 'ar'
+          ? 'تعذر تصدير صورة PNG. يرجى المحاولة مرة أخرى.'
+          : 'Failed to export PNG image. Please try again.'
+      );
     } finally {
       setDownloadingPng(false);
+    }
+  };
+
+  const handleDownloadPdf = async () => {
+    if (!issuedCert) return;
+    setDownloadingPdf(true);
+    setErrorMsg(null);
+    try {
+      const dataUrl = await captureCertificatePng();
+      const pdf = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a4',
+        compress: true,
+      });
+      pdf.addImage(dataUrl, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
+      pdf.save(`BCL-Certificate-${issuedCert.code || issuedCert.certificateNumber}.pdf`);
+    } catch (err) {
+      console.error('PDF export failed:', err);
+      setErrorMsg(
+        lang === 'ar'
+          ? 'تعذر تصدير ملف PDF. يرجى المحاولة مرة أخرى.'
+          : 'Failed to export PDF file. Please try again.'
+      );
+    } finally {
+      setDownloadingPdf(false);
     }
   };
 
@@ -194,8 +250,8 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
   }
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#07172B] px-4 sm:px-6 relative overflow-hidden transition-colors duration-200">
-      <div className="max-w-5xl mx-auto space-y-8 relative z-10">
+    <div className="pt-28 pb-20 min-h-screen bg-[#07172B] px-4 sm:px-6 relative overflow-x-hidden transition-colors duration-200">
+      <div className="max-w-6xl mx-auto space-y-8 relative z-10">
         {/* Signed-in Student Header Bar */}
         <div className="no-print bg-[#0A1F38]/95 border border-[#C5A04B]/40 rounded-xs p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
           <div className="flex items-center gap-3 text-start">
@@ -203,7 +259,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
               <UserCheck className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <div className="text-[11px] font-mono text-[#DFC075] uppercase">
+              <div className={lang === 'ar' ? 'label-ar text-[#DFC075]' : 'label-latin text-[#DFC075]'}>
                 {lang === 'ar' ? 'الطالب المسجل حالياً' : 'Signed-In Student'}
               </div>
               <div className="text-base font-bold font-serif text-white">{student.fullName}</div>
@@ -252,7 +308,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
                 if (errorMsg) setErrorMsg(null);
               }}
               placeholder={lang === 'ar' ? 'أدخل رمز التحقق' : 'Enter verification code'}
-              className="w-full px-4 py-3.5 rounded-xs bg-[#071424] border border-[#C5A04B]/40 text-white placeholder-slate-400 text-center text-base sm:text-lg font-medium tracking-wider focus:outline-none focus:border-[#DFC075] focus:ring-1 focus:ring-[#DFC075] transition-all shadow-inner"
+              className="w-full h-[46px] px-4 rounded-xs bg-[#071424] border border-[#C5A04B]/40 text-white placeholder-slate-400 text-center text-base sm:text-lg font-medium tracking-wider focus:outline-none focus:border-[#DFC075] focus:ring-1 focus:ring-[#DFC075] transition-all shadow-inner"
               autoComplete="off"
               spellCheck="false"
               required
@@ -261,7 +317,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
             <button
               type="submit"
               disabled={loading || !code.trim()}
-              className="w-full py-3.5 px-6 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-base transition-all duration-200 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 font-serif"
+              className="w-full h-[46px] px-6 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] font-bold text-base transition-all duration-200 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 font-serif"
             >
               {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin text-[#08182E]" />
@@ -285,8 +341,8 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
         {/* Issued Certificate Display */}
         {issuedCert && (
           <div className="space-y-5 animate-in fade-in duration-300">
-            {/* Success Confirmation Banner */}
-            <div className="no-print p-4 sm:p-5 rounded-xs bg-emerald-950/60 border border-emerald-500/60 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+            {/* Success Confirmation Banner + Action Buttons */}
+            <div className="no-print p-4 sm:p-5 rounded-xs bg-emerald-950/60 border border-emerald-500/60 text-emerald-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg">
               <div className="flex items-start gap-3 text-start">
                 <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
@@ -296,7 +352,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
                       : 'Verification successful. We confirm that the bearer of this verification code has successfully passed the training course, and that their registration and accreditation are officially verified with British Center for Languages.'}
                   </p>
                   {alreadyIssuedNotice && (
-                    <p className="text-xs text-emerald-300 font-mono">
+                    <p className={lang === 'ar' ? 'label-ar text-emerald-300' : 'label-latin text-emerald-300'}>
                       {lang === 'ar'
                         ? 'تم عرض شهادتك الصادرة مسبقاً (شهادة واحدة لكل طالب).'
                         : 'Displaying your previously issued certificate (one certificate per student).'}
@@ -305,14 +361,30 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
                 </div>
               </div>
 
-              {/* Download Actions */}
+              {/* Download & Full View Actions */}
               <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
                 <button
                   type="button"
-                  onClick={handleDownloadPdf}
-                  className="px-4 py-2.5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-md"
+                  onClick={() => {
+                    setZoom(1);
+                    setFullViewOpen(true);
+                  }}
+                  className="px-4 py-2.5 rounded-xs bg-[#08182E] hover:bg-[#152B49] text-[#DFC075] border border-[#C5A04B]/50 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-md"
                 >
-                  <FileDown className="w-4 h-4" />
+                  <Maximize2 className="w-4 h-4" />
+                  <span>{lang === 'ar' ? 'عرض بالحجم الكامل' : 'View full size'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={downloadingPdf}
+                  className="px-4 py-2.5 rounded-xs bg-[#C5A04B] hover:bg-[#DFC075] text-[#08182E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-60"
+                >
+                  {downloadingPdf ? (
+                    <Loader2 className="w-4 h-4 animate-spin text-[#08182E]" />
+                  ) : (
+                    <FileDown className="w-4 h-4" />
+                  )}
                   <span>{lang === 'ar' ? 'تحميل PDF' : 'Download PDF'}</span>
                 </button>
                 <button
@@ -331,20 +403,97 @@ export const VerifyPage: React.FC<VerifyPageProps> = () => {
               </div>
             </div>
 
-            {/* Certificate Rendered with Attached Design Template */}
-            <div className="bg-white/5 border border-[#C5A04B]/35 rounded-xs p-2 sm:p-4 shadow-2xl overflow-hidden">
-              <AcademicCertificateDocument
-                ref={certificateRef}
-                certificate={certToPublicResponse(issuedCert)}
-                isSample={false}
-                responsive={true}
-                lang={lang}
-                className="w-full"
-              />
+            {/* Mobile-readable horizontal scroll container (no page-level overflow) */}
+            <div className="w-full max-w-full overflow-x-auto bg-white/5 border border-[#C5A04B]/35 rounded-xs p-2 sm:p-4 shadow-2xl">
+              <div className="min-w-[820px] sm:min-w-0">
+                <AcademicCertificateDocument
+                  ref={certificateRef}
+                  certificate={certToPublicResponse(issuedCert)}
+                  isSample={false}
+                  responsive={true}
+                  lang={lang}
+                  className="w-full"
+                />
+              </div>
             </div>
+            <p className={`sm:hidden text-center text-slate-400 ${lang === 'ar' ? 'label-ar' : 'label-latin'}`}>
+              {lang === 'ar'
+                ? 'اسحب أفقياً لعرض كامل الشهادة أو اضغط «عرض بالحجم الكامل»'
+                : 'Scroll horizontally to inspect the full certificate or tap View full size'}
+            </p>
           </div>
         )}
       </div>
+
+      {/* Full-Screen Zoom Modal */}
+      {fullViewOpen && issuedCert && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/92 backdrop-blur-md flex flex-col no-print"
+          onClick={() => setFullViewOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Toolbar */}
+          <div
+            className="shrink-0 px-4 py-3 bg-[#08182E] border-b border-[#C5A04B]/35 flex items-center justify-between gap-2 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className={lang === 'ar' ? 'label-ar text-[#DFC075]' : 'label-latin text-[#DFC075]'}>
+              {lang === 'ar' ? 'معاينة الشهادة بالحجم الكامل' : 'Full-Size Certificate Preview'}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.2).toFixed(2))))}
+                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
+                aria-label="Zoom out"
+              >
+                <ZoomOut className="w-4 h-4 text-[#DFC075]" />
+              </button>
+              <span className="text-xs font-mono px-2 min-w-[48px] text-center">{Math.round(zoom * 100)}%</span>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.2).toFixed(2))))}
+                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
+                aria-label="Zoom in"
+              >
+                <ZoomIn className="w-4 h-4 text-[#DFC075]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom(1)}
+                className="p-2 rounded-xs bg-[#152B49] hover:bg-[#1E3A5F] border border-white/10 cursor-pointer"
+                aria-label="Reset zoom"
+              >
+                <RotateCcw className="w-4 h-4 text-[#DFC075]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setFullViewOpen(false)}
+                className="p-2 rounded-xs bg-rose-900/70 hover:bg-rose-700 border border-rose-500/40 cursor-pointer ms-1"
+                aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
+              >
+                <X className="w-4 h-4 text-white" />
+              </button>
+            </div>
+          </div>
+
+          {/* Scrollable Zoom Viewport */}
+          <div className="flex-1 overflow-auto p-4 sm:p-8 flex items-start justify-center" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="origin-top transition-transform duration-150 shrink-0"
+              style={{ transform: `scale(${zoom})` }}
+            >
+              <AcademicCertificateDocument
+                certificate={certToPublicResponse(issuedCert)}
+                isSample={false}
+                responsive={false}
+                lang={lang}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -71,14 +71,14 @@ export const LeadershipSection: React.FC = () => {
                   </span>
                   {/* Exact Full Name */}
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-[#102F5C] dark:text-white tracking-wide">
-                    Mohamed Ahmed Mostafa
+                    Safaa Masoud Mohamed Mahmoud
                   </h3>
                 </div>
 
                 {/* Exact Official Position Title */}
                 <div className="inline-block py-1.5 px-3.5 bg-[#102F5C]/5 dark:bg-[#152B49] border border-[#C5A04B]/35 rounded-xs">
                   <p className="text-sm sm:text-base lg:text-lg font-bold text-[#C5A04B] dark:text-[#DFC075] font-serif">
-                    Manager &amp; Director – British Center for Languages
+                    Center Director – British Center for Languages
                   </p>
                 </div>
 

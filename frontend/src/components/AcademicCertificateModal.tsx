@@ -5,7 +5,7 @@
  * © 2026 All Rights Reserved.
  */
 import React, { useState, useEffect, useRef } from 'react';
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { useLanguage } from '../context/LanguageContext';
 import { AcademicCertificateDocument } from './AcademicCertificateDocument';
@@ -116,50 +116,32 @@ export const AcademicCertificateModal: React.FC<AcademicCertificateModalProps> =
   };
 
   const handleDownloadPdf = async () => {
+    if (!certificateRef.current) return;
     setIsExporting(true);
     try {
-      // 1. Try to directly draw the high-resolution certificate image onto a canvas for pristine 300 DPI output
-      const certImg = certificateRef.current?.querySelector<HTMLImageElement>('img');
-      let imgData = '';
-      if (certImg && certImg.complete && certImg.naturalWidth > 0) {
-        try {
-          const directCanvas = document.createElement('canvas');
-          directCanvas.width = 3508;
-          directCanvas.height = 2480;
-          const ctx = directCanvas.getContext('2d');
-          if (ctx) {
-            ctx.drawImage(certImg, 0, 0, 3508, 2480);
-            imgData = directCanvas.toDataURL('image/jpeg', 0.95);
-          }
-        } catch (canvasErr) {
-          console.warn('Direct canvas render had cross-origin restrictions, falling back to html2canvas', canvasErr);
-        }
-      }
+      const imgData = await toPng(certificateRef.current, {
+        cacheBust: true,
+        pixelRatio: 2,
+        width: 1120,
+        height: 792,
+        backgroundColor: '#FFFFFF',
+        style: {
+          transform: 'none',
+          transformOrigin: 'top left',
+          margin: '0',
+        },
+      });
 
-      if (!imgData && certificateRef.current) {
-        const element = certificateRef.current;
-        const targetNode = element.querySelector<HTMLElement>('[data-certificate-node="true"]') || element;
-        const canvas = await html2canvas(targetNode, {
-          scale: 2,
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#FFFFFF',
-        });
-        imgData = canvas.toDataURL('image/jpeg', 0.95);
-      }
+      const pdf = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a4',
+        compress: true,
+      });
 
-      if (imgData) {
-        const pdf = new jsPDF({
-          orientation: 'landscape',
-          unit: 'mm',
-          format: 'a4',
-          compress: true,
-        });
-
-        pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210, undefined, 'FAST');
-        const certRef = isSample ? 'SPECIMEN-SAMPLE' : (certificate.certificateNumber || 'BCL-CREDENTIAL');
-        pdf.save(`British-Center-Certificate-${certRef}.pdf`);
-      }
+      pdf.addImage(imgData, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
+      const certRef = isSample ? 'SPECIMEN-SAMPLE' : (certificate.certificateNumber || 'BCL-CREDENTIAL');
+      pdf.save(`British-Center-Certificate-${certRef}.pdf`);
     } catch (err) {
       console.error('PDF export failed:', err);
     } finally {
