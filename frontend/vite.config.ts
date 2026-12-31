@@ -11,7 +11,7 @@ import path from 'path';
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/britich-languages-center/',
+  base: process.env.VERCEL ? '/' : '/britich-languages-center/',
   plugins: [
     react(),
     tailwindcss(),
